@@ -1,0 +1,113 @@
+<section style="padding:0"><div class="wrap">
+  <div class="crumb-bar"><nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a><span>/</span><span>Search</span></nav></div>
+  <div class="coll-head">
+    {% if search.performed and search.results_count == 0 %}
+      <h1 class="logo-type">No results</h1><p>Nothing matched “{{ search.terms | escape }}”. Try another word, like kopi, belacan or kacang.</p>
+    {% elsif search.performed and search.terms != blank %}
+      <h1 class="logo-type">Search</h1><p>{{ search.results_count }} result{% if search.results_count != 1 %}s{% endif %} for “{{ search.terms | escape }}”</p>
+    {% else %}
+      <h1 class="logo-type">Search</h1><p>Find Apollo coffee, belacan, kacang kisar and more.</p>
+    {% endif %}
+  </div>
+  <form action="/search" method="get" role="search" class="shop-tools search-page-form">
+    <label class="shop-search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><input type="search" name="q" value="{{ search.terms | escape }}" placeholder="Search kopi, belacan, peanuts…" aria-label="Search products" autocomplete="off"></label>
+    <input type="hidden" name="search_history" class="hidden_search_history">
+    <button class="btn btn-red btn-sm" type="submit">Search</button>
+  </form>
+  {% if search.performed and search.results_count > 0 %}
+    <div class="pgrid">{% for item in search.results %}{% assign product = item %}{% include 'product-card' %}{% endfor %}</div>
+    {% if paginate.pages > 1 %}<div class="apollo-pagination">{% include 'pagination' %}</div>{% endif %}
+  {% endif %}
+</div></section>
+<div style="height:96px" aria-hidden="true"></div>
+<script>
+  var _search_history_listings = {{ update_search_history.data.search_history_listings | json }}
+  if(_search_history_listings != "") localStorage.setItem('searchHistory', JSON.stringify(_search_history_listings));
+    
+  function clearAll() {
+    localStorage.removeItem('searchHistory'); 
+    
+    var customer = {{ customer | json }};
+    if(customer) {
+      // Your logic to clear all data or call an endpoint
+      fetch('/account/search_histories', {
+          method: 'DELETE',
+          headers: {
+            "Content-Type": "application/json",
+            "X-Requested-With": "XMLHttpRequest"
+          },
+          body: JSON.stringify({
+            _token: "{% csrf %}"
+          }),
+      })
+      .then(response => response.json())
+    }
+  }
+  // End - delete search history from local storage
+  
+  // search history dropdown  
+  var searchInputs = document.querySelectorAll('.search__input');
+  
+  if(searchInputs.length > 0) {
+    
+    searchInputs.forEach((searchInput)=> {
+    
+      searchInput.addEventListener('focus', function() {
+        var searchDropdown = searchInput.closest('form').querySelector('#searchDropdown');
+        searchDropdown.innerHTML = ''; // Clear existing items
+  
+        // retrieve data from local storage
+        var searchHistoryData = JSON.parse(localStorage.getItem('searchHistory')) || [];
+  
+        // Convert JSON to string
+        var search_history_json = JSON.stringify(searchHistoryData);
+  
+        // Set the value of the hidden input
+        searchInput.closest('form').querySelector(".hidden_search_history").value = search_history_json;
+  
+        // create dropdown items
+        var clearAllItem = document.createElement('div');
+        clearAllItem.className = 'dropdown-item clear-all';
+        clearAllItem.textContent = 'Clear';
+        clearAllItem.addEventListener('click', function() {
+          clearAll();
+          searchDropdown.style.display = 'none';
+          searchInput.classList.remove('is-focus');
+        });
+        searchDropdown.appendChild(clearAllItem);
+  
+        // create dropdown items
+        searchHistoryData.forEach(function(item) {
+          var dropdownItem = document.createElement('div');
+          dropdownItem.className = 'dropdown-item';
+          dropdownItem.textContent = item.term;
+          dropdownItem.addEventListener('click', function() {
+            searchInput.value = item.term;
+            searchInput.closest('form').submit();
+            searchDropdown.style.display = 'none';
+          });
+          searchDropdown.appendChild(dropdownItem);
+        });
+  
+        if(searchHistoryData.length > 0){
+          // display the dropdown
+          searchInput.classList.add('is-focus');
+          document.body.classList.add('search-input-focus');
+          searchDropdown.style.display = 'block';
+        }
+      });
+  
+      searchInput.addEventListener("focusout", (event) => {
+        var searchDropdown = searchInput.closest('form').querySelector('#searchDropdown');
+        searchInput.classList.remove('is-focus');
+        searchDropdown.classList.add('transparent');
+        setTimeout(()=>{
+          searchDropdown.style.display = 'none';
+          searchDropdown.classList.remove('transparent');
+          document.body.classList.remove('search-input-focus');
+        }, 400);
+      });
+    })
+  }
+  // End - search history dropdown
+</script>

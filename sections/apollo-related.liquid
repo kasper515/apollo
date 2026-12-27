@@ -1,0 +1,60 @@
+{% if section.settings.show %}
+{% assign rel = collection %}
+{% if rel == blank or rel.handle == 'all' %}{% assign rel_handle = section.settings.collection__id %}{% assign rel = collections[rel_handle] %}{% endif %}
+<section class="related"><div class="wrap">
+  <div class="sec-title"><h2>{{ section.settings.heading }}</h2></div>
+  <div class="pgrid" id="ApolloRelated" data-recommend-url="{{ product.url }}/recommend">{% assign shown = 0 %}{% for item in rel.products %}{% if item.id != product.id and shown < 4 %}{% assign shown = shown | plus: 1 %}{% assign card = product %}{% assign product = item %}{% include 'product-card' %}{% assign product = card %}{% endif %}{% endfor %}</div>
+</div></section>
+{% endif %}
+
+{% schema %}
+{
+  "name": {
+    "en_US": "Product: you may also like",
+    "zh_TW": "Product: you may also like",
+    "zh_CN": "Product: you may also like",
+    "ms_MY": "Product: you may also like"
+  },
+  "settings": [
+    {
+      "type": "checkbox",
+      "id": "show",
+      "label": {
+        "en_US": "Show",
+        "zh_TW": "Show",
+        "zh_CN": "Show",
+        "ms_MY": "Show"
+      },
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": {
+        "en_US": "Heading",
+        "zh_TW": "Heading",
+        "zh_CN": "Heading",
+        "ms_MY": "Heading"
+      },
+      "default": "You may also like"
+    },
+    {
+      "type": "collection",
+      "id": "collection__id",
+      "label": {
+        "en_US": "Fallback collection",
+        "zh_TW": "Fallback collection",
+        "zh_CN": "Fallback collection",
+        "ms_MY": "Fallback collection"
+      },
+      "default": "all",
+      "info": {
+        "en_US": "EasyStore product recommendations are used when available; otherwise products from this collection.",
+        "zh_TW": "EasyStore product recommendations are used when available; otherwise products from this collection.",
+        "zh_CN": "EasyStore product recommendations are used when available; otherwise products from this collection.",
+        "ms_MY": "EasyStore product recommendations are used when available; otherwise products from this collection."
+      }
+    }
+  ]
+}
+{% endschema %}

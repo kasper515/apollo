@@ -1,0 +1,192 @@
+<section class="record-video" aria-labelledby="record-h-{{ section.__key }}">
+  {% if section.settings.video != blank %}<video class="bgv" autoplay muted loop playsinline preload="metadata" poster="{% include 'apollo-src', src: section.settings.poster %}" aria-hidden="true"><source src="{% include 'apollo-src', src: section.settings.video %}" type="video/mp4"></video>{% endif %}
+  <div class="shade" aria-hidden="true"></div>
+  <div class="wrap">
+    <div class="sec-title center light"><p class="eyebrow">{{ section.settings.eyebrow }}</p><h2 id="record-h-{{ section.__key }}" class="logo-type">{{ section.settings.heading }}</h2>
+      {% if section.settings.lead != blank %}<p class="lead">{{ section.settings.lead }}</p>{% endif %}</div>
+    <div class="record">
+      {% for block_handle in section.blocks_order %}{% assign b = section.blocks[block_handle] %}
+      <div>{% include 'apollo-record-icon', icon: b.settings.icon %}<b>{{ b.settings.number }}</b><span>{{ b.settings.label }}</span></div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": {
+    "en_US": "Apollo: track record",
+    "zh_TW": "Apollo: track record",
+    "zh_CN": "Apollo: track record",
+    "ms_MY": "Apollo: track record"
+  },
+  "max_blocks": 6,
+  "settings": [
+    {
+      "type": "text",
+      "id": "video",
+      "label": {
+        "en_US": "Background video (MP4 link)",
+        "zh_TW": "Background video (MP4 link)",
+        "zh_CN": "Background video (MP4 link)",
+        "ms_MY": "Background video (MP4 link)"
+      },
+      "default": "story-1-first-cup.mp4"
+    },
+    {
+      "type": "image",
+      "id": "poster",
+      "label": {
+        "en_US": "Video poster",
+        "zh_TW": "Video poster",
+        "zh_CN": "Video poster",
+        "ms_MY": "Video poster"
+      },
+      "default": "story-1-first-cup-poster.jpg",
+      "info": {
+        "en_US": "Starts with the picture from the theme. Upload a new one to replace it.",
+        "zh_TW": "Starts with the picture from the theme. Upload a new one to replace it.",
+        "zh_CN": "Starts with the picture from the theme. Upload a new one to replace it.",
+        "ms_MY": "Starts with the picture from the theme. Upload a new one to replace it."
+      }
+    },
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": {
+        "en_US": "Small line above the heading",
+        "zh_TW": "Small line above the heading",
+        "zh_CN": "Small line above the heading",
+        "ms_MY": "Small line above the heading"
+      },
+      "default": "Our track record"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": {
+        "en_US": "Heading",
+        "zh_TW": "Heading",
+        "zh_CN": "Heading",
+        "ms_MY": "Heading"
+      },
+      "default": "Recognising our excellence"
+    },
+    {
+      "type": "text",
+      "id": "lead",
+      "label": {
+        "en_US": "Text",
+        "zh_TW": "Text",
+        "zh_CN": "Text",
+        "ms_MY": "Text"
+      },
+      "default": "Apollo Coffee meets the highest industry standards, ensuring quality, safety and consistency in every blend."
+    }
+  ],
+  "blocks": [
+    {
+      "type": "stat",
+      "name": {
+        "en_US": "Number",
+        "zh_TW": "Number",
+        "zh_CN": "Number",
+        "ms_MY": "Number"
+      },
+      "settings": [
+        {
+          "type": "select",
+          "id": "icon",
+          "label": {
+            "en_US": "Icon",
+            "zh_TW": "Icon",
+            "zh_CN": "Icon",
+            "ms_MY": "Icon"
+          },
+          "default": "roaster",
+          "options": [
+            {
+              "value": "roaster",
+              "label": {
+                "en_US": "Coffee roaster",
+                "zh_TW": "Coffee roaster",
+                "zh_CN": "Coffee roaster",
+                "ms_MY": "Coffee roaster"
+              }
+            },
+            {
+              "value": "award",
+              "label": {
+                "en_US": "Award ribbon",
+                "zh_TW": "Award ribbon",
+                "zh_CN": "Award ribbon",
+                "ms_MY": "Award ribbon"
+              }
+            },
+            {
+              "value": "range",
+              "label": {
+                "en_US": "Product pack",
+                "zh_TW": "Product pack",
+                "zh_CN": "Product pack",
+                "ms_MY": "Product pack"
+              }
+            },
+            {
+              "value": "bean",
+              "label": {
+                "en_US": "Coffee bean",
+                "zh_TW": "Coffee bean",
+                "zh_CN": "Coffee bean",
+                "ms_MY": "Coffee bean"
+              }
+            },
+            {
+              "value": "factory",
+              "label": {
+                "en_US": "Factory",
+                "zh_TW": "Factory",
+                "zh_CN": "Factory",
+                "ms_MY": "Factory"
+              }
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "id": "number",
+          "label": {
+            "en_US": "Number",
+            "zh_TW": "Number",
+            "zh_CN": "Number",
+            "ms_MY": "Number"
+          },
+          "default": ""
+        },
+        {
+          "type": "text",
+          "id": "label",
+          "label": {
+            "en_US": "Label",
+            "zh_TW": "Label",
+            "zh_CN": "Label",
+            "ms_MY": "Label"
+          },
+          "default": ""
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": {
+        "en_US": "Apollo: track record",
+        "zh_TW": "Apollo: track record",
+        "zh_CN": "Apollo: track record",
+        "ms_MY": "Apollo: track record"
+      },
+      "category": "Apollo"
+    }
+  ]
+}
+{% endschema %}

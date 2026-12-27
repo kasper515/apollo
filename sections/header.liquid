@@ -1,0 +1,200 @@
+{% comment %}
+  Apollo header. The menu comes from Online Store > Navigation > "main-menu".
+  A menu item with its own child menu (a menu whose handle matches the item) shows as a dropdown,
+  like "Shop Online" in the approved design. If main-menu is empty, the approved Apollo menu is shown.
+{% endcomment %}
+{% if section.settings.logo != blank %}
+  {% assign logo_src = section.settings.logo %}
+{% else %}
+  {% assign logo_src = 'apollo-logo.webp' | asset_url %}
+{% endif %}
+
+{% capture lang_switch %}
+  {% if section.settings.show_language %}
+    <button type="button" data-lang="en" aria-pressed="true">EN</button><button type="button" data-lang="bm" aria-pressed="false" lang="ms">BM</button><button type="button" data-lang="zh" aria-pressed="false" lang="zh">中文</button>
+  {% endif %}
+{% endcapture %}
+
+{% if section.settings.show_announcement and section.settings.announcement_text != blank %}
+  {% if section.settings.announcement_home_only == false or template == 'home' %}
+    <div class="ann-bar">{% if section.settings.announcement_link != blank %}<a href="{{ section.settings.announcement_link }}">{{ section.settings.announcement_text }}</a>{% else %}{{ section.settings.announcement_text }}{% endif %}</div>
+  {% endif %}
+{% endif %}
+
+<header class="site">
+  <div class="wrap bar">
+    <a class="logo" href="/" aria-label="{{ shop.name | escape }} home"><img src="{{ logo_src }}" alt="{{ shop.name | escape }}" width="900" height="309"></a>
+    <nav class="main" id="navbar" aria-label="Main">
+      {% assign menu_links = contents.main-menu.links %}
+      {% if menu_links.size > 0 %}
+        {% for link in menu_links %}
+          {% assign child_handle = link.handle %}
+          {% assign child_links = contents[child_handle].links %}
+          {% if child_handle != blank and child_links.size > 0 %}
+            <div class="has-sub">
+              <a href="{{ link.url }}"{% if link.new_page == "true" %} target="_blank" rel="noopener"{% endif %}>{{ link.title | escape }} <span aria-hidden="true">▼</span></a>
+              <div class="sub" role="group" aria-label="{{ link.title | escape }}">
+                {% for sub in child_links %}<a href="{{ sub.url }}"{% if sub.new_page == "true" %} target="_blank" rel="noopener"{% endif %}>{{ sub.title | escape }}</a>{% endfor %}
+              </div>
+            </div>
+          {% else %}
+            <a href="{{ link.url }}"{% if link.new_page == "true" %} target="_blank" rel="noopener"{% endif %}>{{ link.title | escape }}</a>
+          {% endif %}
+        {% endfor %}
+      {% else %}
+        <a href="/pages/our-story">Our Story</a>
+        <div class="has-sub">
+          <a href="/collections/all">Shop Online <span aria-hidden="true">▼</span></a>
+          <div class="sub" role="group" aria-label="Shop Online"><a href="/collections/all">All Products</a><a href="/pages/subscription">Subscription</a></div>
+        </div>
+        <a href="/pages/where-to-buy">Where to Buy</a>
+        <a href="/pages/be-a-distributor">Be A Distributor</a>
+        <a href="/pages/talk-to-us">Talk to Us</a>
+      {% endif %}
+      {% if section.settings.show_account and shop.customer_accounts_enabled %}
+        <a class="nav-account" href="{% if customer %}/account{% else %}/account/login{% endif %}">{% if customer %}My account{% else %}Log in{% endif %}</a>
+      {% endif %}
+      {% if section.settings.show_language %}<div class="lang lang-m" role="group" aria-label="Language">{{ lang_switch }}</div>{% endif %}
+    </nav>
+    <div class="tools">
+      {% if section.settings.show_language %}<div class="lang" role="group" aria-label="Language">{{ lang_switch }}</div>{% endif %}
+      <a class="hdr-search" href="/search" aria-label="Search products"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg></a>
+      {% if section.settings.show_account and shop.customer_accounts_enabled %}
+        <a class="hdr-search hdr-account" href="{% if customer %}/account{% else %}/account/login{% endif %}" aria-label="{% if customer %}My account{% else %}Log in{% endif %}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4.2 4.4-6 8-6s6.5 1.8 8 6"/></svg></a>
+      {% endif %}
+      <button class="menu-toggle" id="menuToggle" type="button" aria-expanded="false" aria-controls="navbar">Menu</button>
+      <a class="cart-toggle" id="cartOpen" href="/cart" aria-label="My cart, {{ cart.item_count | default: 0 }} items">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4h2l2.4 11.2a2 2 0 0 0 2 1.6h7.7a2 2 0 0 0 2-1.5L21 8H6"/><circle cx="10" cy="20.5" r="1.2"/><circle cx="17" cy="20.5" r="1.2"/></svg>
+        <span class="n js-content-cart-count" id="cartCount">{{ cart.item_count | default: 0 }}</span>
+      </a>
+    </div>
+  </div>
+</header>
+
+{% schema %}
+{
+  "name": {
+    "en_US": "Header",
+    "zh_TW": "Header",
+    "zh_CN": "Header",
+    "ms_MY": "Header"
+  },
+  "settings": [
+    {
+      "type": "header",
+      "label": {
+        "en_US": "Logo",
+        "zh_TW": "Logo",
+        "zh_CN": "Logo",
+        "ms_MY": "Logo"
+      }
+    },
+    {
+      "type": "image",
+      "id": "logo",
+      "label": {
+        "en_US": "Logo image",
+        "zh_TW": "Logo image",
+        "zh_CN": "Logo image",
+        "ms_MY": "Logo image"
+      },
+      "info": {
+        "en_US": "Leave empty to use the Apollo logo in the theme.",
+        "zh_TW": "Leave empty to use the Apollo logo in the theme.",
+        "zh_CN": "Leave empty to use the Apollo logo in the theme.",
+        "ms_MY": "Leave empty to use the Apollo logo in the theme."
+      }
+    },
+    {
+      "type": "header",
+      "label": {
+        "en_US": "Menu",
+        "zh_TW": "Menu",
+        "zh_CN": "Menu",
+        "ms_MY": "Menu"
+      }
+    },
+    {
+      "type": "checkbox",
+      "id": "show_account",
+      "label": {
+        "en_US": "Show account link",
+        "zh_TW": "Show account link",
+        "zh_CN": "Show account link",
+        "ms_MY": "Show account link"
+      },
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_language",
+      "label": {
+        "en_US": "Show EN / BM / 中文 switch",
+        "zh_TW": "Show EN / BM / 中文 switch",
+        "zh_CN": "Show EN / BM / 中文 switch",
+        "ms_MY": "Show EN / BM / 中文 switch"
+      },
+      "default": true,
+      "info": {
+        "en_US": "Set the BM and 中文 links in Theme settings > Apollo.",
+        "zh_TW": "Set the BM and 中文 links in Theme settings > Apollo.",
+        "zh_CN": "Set the BM and 中文 links in Theme settings > Apollo.",
+        "ms_MY": "Set the BM and 中文 links in Theme settings > Apollo."
+      }
+    },
+    {
+      "type": "header",
+      "label": {
+        "en_US": "Announcement bar",
+        "zh_TW": "Announcement bar",
+        "zh_CN": "Announcement bar",
+        "ms_MY": "Announcement bar"
+      }
+    },
+    {
+      "type": "checkbox",
+      "id": "show_announcement",
+      "label": {
+        "en_US": "Show announcement",
+        "zh_TW": "Show announcement",
+        "zh_CN": "Show announcement",
+        "ms_MY": "Show announcement"
+      },
+      "default": false
+    },
+    {
+      "type": "checkbox",
+      "id": "announcement_home_only",
+      "label": {
+        "en_US": "Home page only",
+        "zh_TW": "Home page only",
+        "zh_CN": "Home page only",
+        "ms_MY": "Home page only"
+      },
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "announcement_text",
+      "label": {
+        "en_US": "Text",
+        "zh_TW": "Text",
+        "zh_CN": "Text",
+        "ms_MY": "Text"
+      },
+      "default": "Free delivery for orders over RM 100"
+    },
+    {
+      "type": "text",
+      "id": "announcement_link",
+      "label": {
+        "en_US": "Link",
+        "zh_TW": "Link",
+        "zh_CN": "Link",
+        "ms_MY": "Link"
+      },
+      "default": "/collections/all"
+    }
+  ]
+}
+{% endschema %}

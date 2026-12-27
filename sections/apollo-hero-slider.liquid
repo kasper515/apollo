@@ -1,0 +1,192 @@
+{% comment %} Home hero: crossfading slides with a video or picture behind each. {% endcomment %}
+<section class="slider" style="padding:0" aria-roledescription="carousel" aria-label="{{ section.settings.label | escape }}" tabindex="-1">
+  {% for block_handle in section.blocks_order %}
+    {% assign b = section.blocks[block_handle] %}
+    <article class="slide{% if forloop.first %} is-active{% endif %}" aria-roledescription="slide" aria-label="{{ forloop.index }} of {{ forloop.length }}"{% unless forloop.first %} aria-hidden="true"{% endunless %}>
+      {% if b.settings.video != blank %}
+        <video muted loop playsinline preload="{% if forloop.first %}auto{% else %}metadata{% endif %}" poster="{% include 'apollo-src', src: b.settings.image %}" aria-hidden="true"><source src="{% include 'apollo-src', src: b.settings.video %}" type="video/mp4"></video>
+      {% elsif b.settings.image != blank %}
+        <img src="{% include 'apollo-src', src: b.settings.image %}" alt="">
+      {% endif %}
+      <div class="shade"></div>
+      <div class="wrap copy">
+        {% if b.settings.eyebrow != blank %}<p class="eyebrow">{{ b.settings.eyebrow }}</p>{% endif %}
+        {% if forloop.first %}<h1>{{ b.settings.heading }}</h1>{% else %}<h2>{{ b.settings.heading }}</h2>{% endif %}
+        {% if b.settings.text != blank %}<p class="sub-copy">{{ b.settings.text }}</p>{% endif %}
+        <div class="ctas">
+          {% if b.settings.button_1_label != blank %}<a class="btn btn-red" href="{{ b.settings.button_1_link }}">{{ b.settings.button_1_label }}</a>{% endif %}
+          {% if b.settings.button_2_label != blank %}<a class="btn btn-light" href="{{ b.settings.button_2_link }}">{{ b.settings.button_2_label }}</a>{% endif %}
+        </div>
+      </div>
+    </article>
+  {% endfor %}
+  <button class="arrow side prev" type="button" aria-label="Previous slide">←</button>
+  <button class="arrow side next" type="button" aria-label="Next slide">→</button>
+</section>
+
+{% schema %}
+{
+  "name": {
+    "en_US": "Apollo: hero slider",
+    "zh_TW": "Apollo: hero slider",
+    "zh_CN": "Apollo: hero slider",
+    "ms_MY": "Apollo: hero slider"
+  },
+  "tag": "div",
+  "max_blocks": 6,
+  "settings": [
+    {
+      "type": "text",
+      "id": "label",
+      "label": {
+        "en_US": "Name for screen readers",
+        "zh_TW": "Name for screen readers",
+        "zh_CN": "Name for screen readers",
+        "ms_MY": "Name for screen readers"
+      },
+      "default": "Apollo highlights"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "slide",
+      "name": {
+        "en_US": "Slide",
+        "zh_TW": "Slide",
+        "zh_CN": "Slide",
+        "ms_MY": "Slide"
+      },
+      "settings": [
+        {
+          "type": "text",
+          "id": "video",
+          "label": {
+            "en_US": "Video (MP4 link)",
+            "zh_TW": "Video (MP4 link)",
+            "zh_CN": "Video (MP4 link)",
+            "ms_MY": "Video (MP4 link)"
+          },
+          "default": "",
+          "info": {
+            "en_US": "Paste a link to an MP4 file, or a video file name from the theme. Leave empty to show the picture only.",
+            "zh_TW": "Paste a link to an MP4 file, or a video file name from the theme. Leave empty to show the picture only.",
+            "zh_CN": "Paste a link to an MP4 file, or a video file name from the theme. Leave empty to show the picture only.",
+            "ms_MY": "Paste a link to an MP4 file, or a video file name from the theme. Leave empty to show the picture only."
+          }
+        },
+        {
+          "type": "image",
+          "id": "image",
+          "label": {
+            "en_US": "Picture (also the video poster)",
+            "zh_TW": "Picture (also the video poster)",
+            "zh_CN": "Picture (also the video poster)",
+            "ms_MY": "Picture (also the video poster)"
+          },
+          "default": ""
+        },
+        {
+          "type": "text",
+          "id": "eyebrow",
+          "label": {
+            "en_US": "Small line above the heading",
+            "zh_TW": "Small line above the heading",
+            "zh_CN": "Small line above the heading",
+            "ms_MY": "Small line above the heading"
+          },
+          "default": ""
+        },
+        {
+          "type": "text",
+          "id": "heading",
+          "label": {
+            "en_US": "Heading",
+            "zh_TW": "Heading",
+            "zh_CN": "Heading",
+            "ms_MY": "Heading"
+          },
+          "default": "",
+          "info": {
+            "en_US": "HTML allowed. Wrap a word in <em class=\"logo-type\">…</em> for the yellow script style.",
+            "zh_TW": "HTML allowed. Wrap a word in <em class=\"logo-type\">…</em> for the yellow script style.",
+            "zh_CN": "HTML allowed. Wrap a word in <em class=\"logo-type\">…</em> for the yellow script style.",
+            "ms_MY": "HTML allowed. Wrap a word in <em class=\"logo-type\">…</em> for the yellow script style."
+          }
+        },
+        {
+          "type": "text",
+          "id": "text",
+          "label": {
+            "en_US": "Text",
+            "zh_TW": "Text",
+            "zh_CN": "Text",
+            "ms_MY": "Text"
+          },
+          "default": "",
+          "info": {
+            "en_US": "HTML allowed.",
+            "zh_TW": "HTML allowed.",
+            "zh_CN": "HTML allowed.",
+            "ms_MY": "HTML allowed."
+          }
+        },
+        {
+          "type": "text",
+          "id": "button_1_label",
+          "label": {
+            "en_US": "Red button label",
+            "zh_TW": "Red button label",
+            "zh_CN": "Red button label",
+            "ms_MY": "Red button label"
+          },
+          "default": ""
+        },
+        {
+          "type": "text",
+          "id": "button_1_link",
+          "label": {
+            "en_US": "Red button link",
+            "zh_TW": "Red button link",
+            "zh_CN": "Red button link",
+            "ms_MY": "Red button link"
+          },
+          "default": ""
+        },
+        {
+          "type": "text",
+          "id": "button_2_label",
+          "label": {
+            "en_US": "Light button label",
+            "zh_TW": "Light button label",
+            "zh_CN": "Light button label",
+            "ms_MY": "Light button label"
+          },
+          "default": ""
+        },
+        {
+          "type": "text",
+          "id": "button_2_link",
+          "label": {
+            "en_US": "Light button link",
+            "zh_TW": "Light button link",
+            "zh_CN": "Light button link",
+            "ms_MY": "Light button link"
+          },
+          "default": ""
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": {
+        "en_US": "Apollo: hero slider",
+        "zh_TW": "Apollo: hero slider",
+        "zh_CN": "Apollo: hero slider",
+        "ms_MY": "Apollo: hero slider"
+      },
+      "category": "Apollo"
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,260 @@
+{% if section.settings.show %}
+<section class="reviews p-rv" id="p-reviews" aria-labelledby="prv-h">
+  <div class="wrap">
+    <div class="sec-title center"><p class="eyebrow">{{ section.settings.eyebrow }}</p><h2 id="prv-h">{{ section.settings.heading }}</h2></div>
+    <div class="rv-banner">
+      <span class="rv-heart"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1.1L12 21l7.8-7.5 1-1.1a5.5 5.5 0 0 0 0-7.8z"/></svg></span>
+      <div class="rv-sum"><b>{{ section.settings.score }}</b>{% assign stars = 5 %}{% include 'apollo-stars' %}<div><h3>{{ section.settings.banner_title }}</h3><p>{{ section.settings.banner_text }}</p></div></div>
+      {% if section.settings.example_badge %}<span class="rv-ex" style="margin-left:auto">Example</span>{% endif %}
+    </div>
+    <div class="rv-tabs" role="group" aria-label="Filter reviews">
+      <button type="button" data-rv="media" aria-pressed="true">With photos</button>
+      <button type="button" data-rv="text" aria-pressed="false">Text only</button>
+      <button type="button" data-rv="all" aria-pressed="false">All reviews</button>
+    </div>
+    <div class="rv-grid">{% for block_handle in section.blocks_order %}{% assign b = section.blocks[block_handle] %}{% include 'apollo-review-card' %}{% endfor %}</div>
+    <p class="rv-empty" hidden>No reviews in this view yet.</p>
+  </div>
+</section>
+{% endif %}
+
+{% schema %}
+{
+  "name": {
+    "en_US": "Product: reviews",
+    "zh_TW": "Product: reviews",
+    "zh_CN": "Product: reviews",
+    "ms_MY": "Product: reviews"
+  },
+  "max_blocks": 12,
+  "settings": [
+    {
+      "type": "checkbox",
+      "id": "show",
+      "label": {
+        "en_US": "Show",
+        "zh_TW": "Show",
+        "zh_CN": "Show",
+        "ms_MY": "Show"
+      },
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": {
+        "en_US": "Small line above the heading",
+        "zh_TW": "Small line above the heading",
+        "zh_CN": "Small line above the heading",
+        "ms_MY": "Small line above the heading"
+      },
+      "default": "From our Shopee store"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": {
+        "en_US": "Heading",
+        "zh_TW": "Heading",
+        "zh_CN": "Heading",
+        "ms_MY": "Heading"
+      },
+      "default": "What customers say"
+    },
+    {
+      "type": "text",
+      "id": "score",
+      "label": {
+        "en_US": "Score",
+        "zh_TW": "Score",
+        "zh_CN": "Score",
+        "ms_MY": "Score"
+      },
+      "default": "4.8"
+    },
+    {
+      "type": "text",
+      "id": "banner_title",
+      "label": {
+        "en_US": "Banner title",
+        "zh_TW": "Banner title",
+        "zh_CN": "Banner title",
+        "ms_MY": "Banner title"
+      },
+      "default": "out of 5 on Shopee"
+    },
+    {
+      "type": "text",
+      "id": "banner_text",
+      "label": {
+        "en_US": "Banner text",
+        "zh_TW": "Banner text",
+        "zh_CN": "Banner text",
+        "ms_MY": "Banner text"
+      },
+      "default": "Example reviews. Real ones will be pulled from Apollo’s Shopee store."
+    },
+    {
+      "type": "checkbox",
+      "id": "example_badge",
+      "label": {
+        "en_US": "Show \"Example\" badge",
+        "zh_TW": "Show \"Example\" badge",
+        "zh_CN": "Show \"Example\" badge",
+        "ms_MY": "Show \"Example\" badge"
+      },
+      "default": true
+    }
+  ],
+  "blocks": [
+    {
+      "type": "review",
+      "name": {
+        "en_US": "Review",
+        "zh_TW": "Review",
+        "zh_CN": "Review",
+        "ms_MY": "Review"
+      },
+      "settings": [
+        {
+          "type": "text",
+          "id": "name",
+          "label": {
+            "en_US": "Customer name",
+            "zh_TW": "Customer name",
+            "zh_CN": "Customer name",
+            "ms_MY": "Customer name"
+          },
+          "default": ""
+        },
+        {
+          "type": "select",
+          "id": "platform",
+          "label": {
+            "en_US": "Marketplace",
+            "zh_TW": "Marketplace",
+            "zh_CN": "Marketplace",
+            "ms_MY": "Marketplace"
+          },
+          "default": "shopee",
+          "options": [
+            {
+              "value": "shopee",
+              "label": {
+                "en_US": "Shopee",
+                "zh_TW": "Shopee",
+                "zh_CN": "Shopee",
+                "ms_MY": "Shopee"
+              }
+            },
+            {
+              "value": "tiktok",
+              "label": {
+                "en_US": "TikTok Shop",
+                "zh_TW": "TikTok Shop",
+                "zh_CN": "TikTok Shop",
+                "ms_MY": "TikTok Shop"
+              }
+            },
+            {
+              "value": "lazada",
+              "label": {
+                "en_US": "Lazada",
+                "zh_TW": "Lazada",
+                "zh_CN": "Lazada",
+                "ms_MY": "Lazada"
+              }
+            }
+          ]
+        },
+        {
+          "type": "range",
+          "id": "stars",
+          "label": {
+            "en_US": "Stars (0 = not rated yet)",
+            "zh_TW": "Stars (0 = not rated yet)",
+            "zh_CN": "Stars (0 = not rated yet)",
+            "ms_MY": "Stars (0 = not rated yet)"
+          },
+          "min": 0,
+          "max": 5,
+          "step": 1,
+          "default": 5
+        },
+        {
+          "type": "text",
+          "id": "text",
+          "label": {
+            "en_US": "Review text",
+            "zh_TW": "Review text",
+            "zh_CN": "Review text",
+            "ms_MY": "Review text"
+          },
+          "default": ""
+        },
+        {
+          "type": "image",
+          "id": "media_1",
+          "label": {
+            "en_US": "Customer photo 1",
+            "zh_TW": "Customer photo 1",
+            "zh_CN": "Customer photo 1",
+            "ms_MY": "Customer photo 1"
+          },
+          "default": ""
+        },
+        {
+          "type": "image",
+          "id": "media_2",
+          "label": {
+            "en_US": "Customer photo 2",
+            "zh_TW": "Customer photo 2",
+            "zh_CN": "Customer photo 2",
+            "ms_MY": "Customer photo 2"
+          },
+          "default": ""
+        },
+        {
+          "type": "image",
+          "id": "media_3",
+          "label": {
+            "en_US": "Customer photo 3",
+            "zh_TW": "Customer photo 3",
+            "zh_CN": "Customer photo 3",
+            "ms_MY": "Customer photo 3"
+          },
+          "default": ""
+        },
+        {
+          "type": "checkbox",
+          "id": "placeholder_media",
+          "label": {
+            "en_US": "Show empty photo slots (placeholder)",
+            "zh_TW": "Show empty photo slots (placeholder)",
+            "zh_CN": "Show empty photo slots (placeholder)",
+            "ms_MY": "Show empty photo slots (placeholder)"
+          },
+          "default": false
+        },
+        {
+          "type": "text",
+          "id": "footer",
+          "label": {
+            "en_US": "Small print",
+            "zh_TW": "Small print",
+            "zh_CN": "Small print",
+            "ms_MY": "Small print"
+          },
+          "default": "",
+          "info": {
+            "en_US": "e.g. \"Johor Bahru · Verified Shopee purchase\"",
+            "zh_TW": "e.g. \"Johor Bahru · Verified Shopee purchase\"",
+            "zh_CN": "e.g. \"Johor Bahru · Verified Shopee purchase\"",
+            "ms_MY": "e.g. \"Johor Bahru · Verified Shopee purchase\""
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

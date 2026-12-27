@@ -1,0 +1,176 @@
+{% assign current_variant = product.selected_or_first_available_variant %}
+{% assign on_sale = false %}{% if current_variant.compare_at_price > current_variant.price %}{% assign on_sale = true %}{% endif %}
+{% assign featured = current_variant.featured_image | default: product.featured_image %}
+{% assign best = false %}{% for tag in product.tags %}{% assign tg = tag | downcase %}{% if tg == 'best seller' or tg == 'best-seller' or tg == 'bestseller' %}{% assign best = true %}{% endif %}{% endfor %}
+{% assign desc_parts = product.description | split: '<div class="acc">' %}
+{% assign size_text = '' %}
+{% if product.variants.size == 1 and current_variant.title != blank %}{% unless current_variant.title contains 'Default' %}{% assign size_text = current_variant.title %}{% endunless %}{% endif %}
+{% if size_text == '' and product.title contains ' - ' %}{% assign size_text = product.title | split: ' - ' | last %}{% endif %}
+<section style="padding:0"><div class="wrap">
+  <div class="crumb-bar"><nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a><span>/</span><a href="/collections/all">All products</a>{% if collection and collection.handle != 'all' %}<span>/</span><a href="{{ collection.url }}">{{ collection.title }}</a>{% endif %}<span>/</span><span>{{ product.title }}</span></nav></div>
+  {% app_snippet 'product/content_top' %}
+  <div class="pdp" id="ProductInfo-{{ section.__key }}" data-product-key="{{ section.__key }}">
+    <div class="gallery"><div class="main"><span class="badges">{% if on_sale %}{% assign pct = current_variant.compare_at_price | minus: current_variant.price | times: 100.0 | divided_by: current_variant.compare_at_price | round %}<span class="badge sale">{{ pct }}% off</span>{% endif %}{% if best %}<span class="badge best">Best seller</span>{% endif %}</span><img class="pack" id="MainImage-{{ section.__key }}" src="{{ featured.src | img_url: '1024x' }}" alt="{{ product.title | escape }}"></div>{% if product.images.size > 1 %}<div class="thumbs">{% for image in product.images %}<button type="button" data-cls="pack" aria-pressed="{% if image.src == featured.src %}true{% else %}false{% endif %}" aria-label="Show image {{ forloop.index }}" data-image-id="{{ image.id }}"><img class="pack" src="{{ image.src | img_url: '1024x' }}" alt="" loading="lazy"></button>{% endfor %}</div>{% endif %}{% app_snippet 'product/content_left' %}</div>
+    <div class="pinfo">
+      {% if section.settings.tagline != blank %}<p class="ptag">{{ section.settings.tagline }}</p>{% endif %}
+      {% if product.brands[0] %}<span class="pbrand">{{ product.brands[0] }}</span>{% endif %}
+      <h1 class="h-row"><span>{{ product.title }}</span>{% if section.settings.show_halal_logo %}<img class="h-halal" src="{{ 'halal-icon-maroon.webp' | asset_url }}" alt="Halal certified (JAKIM)" width="68" height="68">{% endif %}</h1>
+      {% if section.settings.rating != blank %}<div class="p-rating"><a class="rt" href="#p-reviews" aria-label="Rated {{ section.settings.rating }} out of 5. See reviews"><span class="st">{% for n in (1..5) %}<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.2 6.3 20.3l1.2-6.4L2.8 9.5l6.4-.8z"/></svg>{% endfor %}</span>{{ section.settings.rating }}</a></div>{% endif %}
+      <div class="price{% if on_sale %} price--on-sale{% endif %}" id="price-{{ section.__key }}"><span class="now price-item{% if on_sale %} sale{% endif %}">{{ current_variant.price | money: shop.money_format }}</span><s class="price__compare"{% unless on_sale %} hidden{% endunless %}>{{ current_variant.compare_at_price | money: shop.money_format }}</s></div>
+      {% if product.variants.size > 1 %}
+        <div class="sizes-row variant-pills" role="group" aria-label="Choose a size"><span class="l">{% if product.options.size == 1 %}{{ product.options[0].name | default: product.options[0] | default: 'Size' }}{% else %}Choose{% endif %}</span>{% for variant in product.variants %}<button type="button" data-variant="{{ variant.id }}" aria-pressed="{% if variant.id == current_variant.id %}true{% else %}false{% endif %}"{% unless variant.available %} disabled{% endunless %}>{{ variant.title }} <b>{{ variant.price | money: shop.money_format }}</b></button>{% endfor %}</div>
+      {% endif %}
+      {% if section.settings.delivery_line != blank %}<p class="ship-line"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h11v10H3zM14 9h4l3 3v4h-7"/><circle cx="7" cy="18" r="2"/><circle cx="17" cy="18" r="2"/></svg><span>{{ section.settings.delivery_line }}</span></p>{% endif %}
+      <ul class="perks">{% if section.settings.perk_halal != blank %}<li><svg class="ico" width="22" height="22" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M32 6l20 8v16c0 14-9 22-20 28C21 52 12 44 12 30V14z"/><path d="M24 31l6 6 11-12"/></svg>{{ section.settings.perk_halal }}</li>{% endif %}{% if section.settings.show_pack_size and size_text != '' %}<li><svg class="ico" width="22" height="22" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 22l22-10 22 10v24L32 56 10 46z"/><path d="M10 22l22 10 22-10M32 32v24"/><path d="M21 17l22 10v8"/></svg>{{ section.settings.pack_size_label }} <span class="js-pack-size">{{ size_text }}</span></li>{% endif %}</ul>
+      {% app_snippet 'product/description_top' %}
+      {% if product.description != blank %}<div class="pdesc" itemprop="description">{{ desc_parts[0] }}</div>{% endif %}
+      <product-form class="product-form">
+      <form action="/cart/add" method="post" enctype="multipart/form-data" id="AddToCartForm-{{ section.__key }}" data-apollo-add>
+        {% app_snippet 'product/field_top' %}
+        <select name="id" id="productSelect-{{ section.__key }}" class="vh" tabindex="-1" aria-hidden="true">
+          {% for variant in product.variants %}<option value="{{ variant.id }}"{% if variant.id == current_variant.id %} selected="selected"{% endif %}{% unless variant.available %} disabled{% endunless %} data-sku="{{ variant.sku }}">{{ variant.title }}</option>{% endfor %}
+        </select>
+        {% app_snippet 'product/field_middle' %}
+        <div class="buy">
+          <div class="qty product-form__quantity"><button type="button" data-step="-1" aria-label="One less">−</button><label class="vh" for="qty">Quantity</label><input id="qty" name="quantity" type="number" min="1" max="99" value="1" inputmode="numeric"><button type="button" data-step="1" aria-label="One more">+</button></div>
+          <button class="btn btn-yellow product-form__submit" type="submit" name="add" data-name="{{ product.title | escape }}"{% unless current_variant.available %} disabled{% endunless %}>{% if current_variant.available %}Add to cart{% else %}Sold out{% endif %}</button>
+          <button class="heart" type="button" data-wish="{{ product.title | escape }}" aria-pressed="false" aria-label="Add to wishlist"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg></button>
+        </div>
+        {% app_snippet 'product/field_bottom' %}
+        <div class="form__message hidden" tabindex="-1"><div class="js-error-content"></div></div>
+      </form>
+      </product-form>
+      {% app_snippet 'product/button' %}
+      {% if section.settings.pay_methods != blank %}<div class="pay">Pay with {% assign methods = section.settings.pay_methods | split: ',' %}{% for m in methods %}<span class="chip">{{ m | strip }}</span>{% endfor %}</div>{% endif %}
+      {% if desc_parts.size > 1 %}<div class="acc">{{ desc_parts[1] }}{% endif %}
+      {% app_snippet 'product/description_bottom' %}
+      <div class="share">Share <button class="copy-btn" type="button" id="shareBtn">Copy link</button></div>
+    </div>
+    {% app_snippet 'product/content_right' %}
+  </div>
+  {% app_snippet 'product/content_bottom' %}
+</div></section>
+<script type="application/json" id="ProductJson-{{ section.__key }}">{{ product | json }}</script>
+<script type="application/ld+json">{{ product | structured_data }}</script>
+<script>
+  /* recently viewed (kept from the EasyStore Koji theme) */
+  (function(){ try {
+    var cur = {{ product.view_history | json }}; if (!cur) return;
+    var list = JSON.parse(localStorage.getItem('productViewHistory') || '[]');
+    list = list.filter(function(x){ return x.product_id != cur.product_id; }); list.unshift(cur);
+    localStorage.setItem('productViewHistory', JSON.stringify(list.slice(0, 20)));
+  } catch(e) {} })();
+</script>
+
+{% schema %}
+{
+  "name": {
+    "en_US": "Product page",
+    "zh_TW": "Product page",
+    "zh_CN": "Product page",
+    "ms_MY": "Product page"
+  },
+  "settings": [
+    {
+      "type": "text",
+      "id": "tagline",
+      "label": {
+        "en_US": "Line above the brand",
+        "zh_TW": "Line above the brand",
+        "zh_CN": "Line above the brand",
+        "ms_MY": "Line above the brand"
+      },
+      "default": "Factory direct from Melaka · Halal certified"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_halal_logo",
+      "label": {
+        "en_US": "Show Halal logo next to the name",
+        "zh_TW": "Show Halal logo next to the name",
+        "zh_CN": "Show Halal logo next to the name",
+        "ms_MY": "Show Halal logo next to the name"
+      },
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "rating",
+      "label": {
+        "en_US": "Star rating shown under the name",
+        "zh_TW": "Star rating shown under the name",
+        "zh_CN": "Star rating shown under the name",
+        "ms_MY": "Star rating shown under the name"
+      },
+      "default": "4.8",
+      "info": {
+        "en_US": "Leave empty to hide. Links to the reviews below.",
+        "zh_TW": "Leave empty to hide. Links to the reviews below.",
+        "zh_CN": "Leave empty to hide. Links to the reviews below.",
+        "ms_MY": "Leave empty to hide. Links to the reviews below."
+      }
+    },
+    {
+      "type": "text",
+      "id": "perk_halal",
+      "label": {
+        "en_US": "First perk",
+        "zh_TW": "First perk",
+        "zh_CN": "First perk",
+        "ms_MY": "First perk"
+      },
+      "default": "Halal certified (MS 1500:2009)"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_pack_size",
+      "label": {
+        "en_US": "Show pack size perk",
+        "zh_TW": "Show pack size perk",
+        "zh_CN": "Show pack size perk",
+        "ms_MY": "Show pack size perk"
+      },
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "pack_size_label",
+      "label": {
+        "en_US": "Pack size label",
+        "zh_TW": "Pack size label",
+        "zh_CN": "Pack size label",
+        "ms_MY": "Pack size label"
+      },
+      "default": "Pack size:"
+    },
+    {
+      "type": "text",
+      "id": "pay_methods",
+      "label": {
+        "en_US": "Payment methods (comma separated)",
+        "zh_TW": "Payment methods (comma separated)",
+        "zh_CN": "Payment methods (comma separated)",
+        "ms_MY": "Payment methods (comma separated)"
+      },
+      "default": "FPX, Visa, Mastercard, Touch 'n Go, GrabPay"
+    },
+    {
+      "type": "text",
+      "id": "delivery_line",
+      "label": {
+        "en_US": "Delivery line",
+        "zh_TW": "Delivery line",
+        "zh_CN": "Delivery line",
+        "ms_MY": "Delivery line"
+      },
+      "default": "Delivery from RM 5, free over RM 100. Or pick up at our factory.",
+      "info": {
+        "en_US": "Shown under the price. Leave empty to hide.",
+        "zh_TW": "Shown under the price. Leave empty to hide.",
+        "zh_CN": "Shown under the price. Leave empty to hide.",
+        "ms_MY": "Shown under the price. Leave empty to hide."
+      }
+    }
+  ]
+}
+{% endschema %}

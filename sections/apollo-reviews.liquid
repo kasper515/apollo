@@ -1,0 +1,247 @@
+<section class="reviews" aria-labelledby="rv-h-{{ section.__key }}">
+  <div class="wrap">
+    <div class="sec-title center"><p class="eyebrow">{{ section.settings.eyebrow }}</p><h2 id="rv-h-{{ section.__key }}" class="logo-type">{{ section.settings.heading }}</h2></div>
+    <div class="rv-banner">
+      <span class="rv-heart"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 8h14l-1.2 12.2a1 1 0 0 1-1 .8H7.2a1 1 0 0 1-1-.8z"/><path d="M9 8V6.5a3 3 0 0 1 6 0V8"/></svg></span>
+      <div><h3>{{ section.settings.banner_title }}</h3><p>{{ section.settings.banner_text }}</p></div>
+      {% if section.settings.show_logos %}<div class="rv-logos" style="margin-left:auto;display:flex;gap:10px;align-items:center"><img src="{{ 'shopee.png' | asset_url }}" alt="Shopee" title="Shopee" width="44" height="44" style="width:44px;height:44px;border-radius:10px;display:block"><img src="{{ 'tiktok-shop.png' | asset_url }}" alt="TikTok Shop" title="TikTok Shop" width="44" height="44" style="width:44px;height:44px;border-radius:10px;display:block"><img src="{{ 'lazada.png' | asset_url }}" alt="Lazada" title="Lazada" width="44" height="44" style="width:44px;height:44px;border-radius:10px;display:block"></div>{% endif %}
+    </div>
+    <div class="rv-tabs" role="group" aria-label="Filter reviews">
+      <button type="button" data-rv="media" aria-pressed="true">With media</button>
+      <button type="button" data-rv="text" aria-pressed="false">Without media</button>
+      <button type="button" data-rv="all" aria-pressed="false">All reviews</button>
+    </div>
+    <div class="rv-grid">{% for block_handle in section.blocks_order %}{% assign b = section.blocks[block_handle] %}{% include 'apollo-review-card' %}{% endfor %}</div>
+    <p class="rv-empty" hidden>No reviews in this view yet.</p>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": {
+    "en_US": "Apollo: reviews",
+    "zh_TW": "Apollo: reviews",
+    "zh_CN": "Apollo: reviews",
+    "ms_MY": "Apollo: reviews"
+  },
+  "max_blocks": 12,
+  "settings": [
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": {
+        "en_US": "Small line above the heading",
+        "zh_TW": "Small line above the heading",
+        "zh_CN": "Small line above the heading",
+        "ms_MY": "Small line above the heading"
+      },
+      "default": "What our customers say"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": {
+        "en_US": "Heading",
+        "zh_TW": "Heading",
+        "zh_CN": "Heading",
+        "ms_MY": "Heading"
+      },
+      "default": "Marketplace reviews"
+    },
+    {
+      "type": "text",
+      "id": "banner_title",
+      "label": {
+        "en_US": "Banner title",
+        "zh_TW": "Banner title",
+        "zh_CN": "Banner title",
+        "ms_MY": "Banner title"
+      },
+      "default": "Shopee, TikTok &amp; Lazada highlights"
+    },
+    {
+      "type": "text",
+      "id": "banner_text",
+      "label": {
+        "en_US": "Banner text",
+        "zh_TW": "Banner text",
+        "zh_CN": "Banner text",
+        "ms_MY": "Banner text"
+      },
+      "default": "All reviews are curated from our official marketplace stores."
+    },
+    {
+      "type": "checkbox",
+      "id": "show_logos",
+      "label": {
+        "en_US": "Show marketplace logos",
+        "zh_TW": "Show marketplace logos",
+        "zh_CN": "Show marketplace logos",
+        "ms_MY": "Show marketplace logos"
+      },
+      "default": true
+    }
+  ],
+  "blocks": [
+    {
+      "type": "review",
+      "name": {
+        "en_US": "Review",
+        "zh_TW": "Review",
+        "zh_CN": "Review",
+        "ms_MY": "Review"
+      },
+      "settings": [
+        {
+          "type": "text",
+          "id": "name",
+          "label": {
+            "en_US": "Customer name",
+            "zh_TW": "Customer name",
+            "zh_CN": "Customer name",
+            "ms_MY": "Customer name"
+          },
+          "default": ""
+        },
+        {
+          "type": "select",
+          "id": "platform",
+          "label": {
+            "en_US": "Marketplace",
+            "zh_TW": "Marketplace",
+            "zh_CN": "Marketplace",
+            "ms_MY": "Marketplace"
+          },
+          "default": "shopee",
+          "options": [
+            {
+              "value": "shopee",
+              "label": {
+                "en_US": "Shopee",
+                "zh_TW": "Shopee",
+                "zh_CN": "Shopee",
+                "ms_MY": "Shopee"
+              }
+            },
+            {
+              "value": "tiktok",
+              "label": {
+                "en_US": "TikTok Shop",
+                "zh_TW": "TikTok Shop",
+                "zh_CN": "TikTok Shop",
+                "ms_MY": "TikTok Shop"
+              }
+            },
+            {
+              "value": "lazada",
+              "label": {
+                "en_US": "Lazada",
+                "zh_TW": "Lazada",
+                "zh_CN": "Lazada",
+                "ms_MY": "Lazada"
+              }
+            }
+          ]
+        },
+        {
+          "type": "range",
+          "id": "stars",
+          "label": {
+            "en_US": "Stars (0 = not rated yet)",
+            "zh_TW": "Stars (0 = not rated yet)",
+            "zh_CN": "Stars (0 = not rated yet)",
+            "ms_MY": "Stars (0 = not rated yet)"
+          },
+          "min": 0,
+          "max": 5,
+          "step": 1,
+          "default": 5
+        },
+        {
+          "type": "text",
+          "id": "text",
+          "label": {
+            "en_US": "Review text",
+            "zh_TW": "Review text",
+            "zh_CN": "Review text",
+            "ms_MY": "Review text"
+          },
+          "default": ""
+        },
+        {
+          "type": "image",
+          "id": "media_1",
+          "label": {
+            "en_US": "Customer photo 1",
+            "zh_TW": "Customer photo 1",
+            "zh_CN": "Customer photo 1",
+            "ms_MY": "Customer photo 1"
+          },
+          "default": ""
+        },
+        {
+          "type": "image",
+          "id": "media_2",
+          "label": {
+            "en_US": "Customer photo 2",
+            "zh_TW": "Customer photo 2",
+            "zh_CN": "Customer photo 2",
+            "ms_MY": "Customer photo 2"
+          },
+          "default": ""
+        },
+        {
+          "type": "image",
+          "id": "media_3",
+          "label": {
+            "en_US": "Customer photo 3",
+            "zh_TW": "Customer photo 3",
+            "zh_CN": "Customer photo 3",
+            "ms_MY": "Customer photo 3"
+          },
+          "default": ""
+        },
+        {
+          "type": "checkbox",
+          "id": "placeholder_media",
+          "label": {
+            "en_US": "Show empty photo slots (placeholder)",
+            "zh_TW": "Show empty photo slots (placeholder)",
+            "zh_CN": "Show empty photo slots (placeholder)",
+            "ms_MY": "Show empty photo slots (placeholder)"
+          },
+          "default": false
+        },
+        {
+          "type": "text",
+          "id": "footer",
+          "label": {
+            "en_US": "Small print",
+            "zh_TW": "Small print",
+            "zh_CN": "Small print",
+            "ms_MY": "Small print"
+          },
+          "default": "",
+          "info": {
+            "en_US": "e.g. \"Johor Bahru · Verified Shopee purchase\"",
+            "zh_TW": "e.g. \"Johor Bahru · Verified Shopee purchase\"",
+            "zh_CN": "e.g. \"Johor Bahru · Verified Shopee purchase\"",
+            "ms_MY": "e.g. \"Johor Bahru · Verified Shopee purchase\""
+          }
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": {
+        "en_US": "Apollo: reviews",
+        "zh_TW": "Apollo: reviews",
+        "zh_CN": "Apollo: reviews",
+        "ms_MY": "Apollo: reviews"
+      },
+      "category": "Apollo"
+    }
+  ]
+}
+{% endschema %}

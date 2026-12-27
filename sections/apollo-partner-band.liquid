@@ -1,0 +1,158 @@
+<section class="band-maroon partner-band"{% if section.settings.anchor != blank %} id="{{ section.settings.anchor }}"{% endif %}><div class="wrap">
+  <div><div class="sec-title light"><p class="eyebrow">{{ section.settings.eyebrow }}</p><h2 class="talk">{{ section.settings.heading }}</h2></div>
+    <p>{{ section.settings.text }}</p>
+    <div class="ctas">{% if section.settings.button_1_label != blank %}<a class="btn btn-yellow" href="{{ section.settings.button_1_link }}">{{ section.settings.button_1_label }}</a>{% endif %}{% if section.settings.button_2_label != blank %}<a class="btn btn-light" href="{{ section.settings.button_2_link }}">{{ section.settings.button_2_label }}</a>{% endif %}</div></div>
+  {% if section.settings.image != blank %}<img class="shake reveal" src="{% include 'apollo-src', src: section.settings.image %}" alt="{{ section.settings.image_alt | escape }}" loading="lazy">{% endif %}
+</div></section>
+{% if section.settings.space_after %}<div style="height:96px" aria-hidden="true"></div>{% endif %}
+
+{% schema %}
+{
+  "name": {
+    "en_US": "Apollo: partner band",
+    "zh_TW": "Apollo: partner band",
+    "zh_CN": "Apollo: partner band",
+    "ms_MY": "Apollo: partner band"
+  },
+  "settings": [
+    {
+      "type": "text",
+      "id": "anchor",
+      "label": {
+        "en_US": "Anchor (for #links)",
+        "zh_TW": "Anchor (for #links)",
+        "zh_CN": "Anchor (for #links)",
+        "ms_MY": "Anchor (for #links)"
+      },
+      "default": ""
+    },
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": {
+        "en_US": "Small line above the heading",
+        "zh_TW": "Small line above the heading",
+        "zh_CN": "Small line above the heading",
+        "ms_MY": "Small line above the heading"
+      },
+      "default": "Partner with us"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": {
+        "en_US": "Heading",
+        "zh_TW": "Heading",
+        "zh_CN": "Heading",
+        "ms_MY": "Heading"
+      },
+      "default": "Let's talk"
+    },
+    {
+      "type": "text",
+      "id": "text",
+      "label": {
+        "en_US": "Text",
+        "zh_TW": "Text",
+        "zh_CN": "Text",
+        "ms_MY": "Text"
+      },
+      "default": "Through Global Packing Enterprise, we pack for other companies and retail brands, with unique, uncompromised tastes and fast packing capacity."
+    },
+    {
+      "type": "text",
+      "id": "button_1_label",
+      "label": {
+        "en_US": "Yellow button label",
+        "zh_TW": "Yellow button label",
+        "zh_CN": "Yellow button label",
+        "ms_MY": "Yellow button label"
+      },
+      "default": "Partner with us"
+    },
+    {
+      "type": "text",
+      "id": "button_1_link",
+      "label": {
+        "en_US": "Yellow button link",
+        "zh_TW": "Yellow button link",
+        "zh_CN": "Yellow button link",
+        "ms_MY": "Yellow button link"
+      },
+      "default": "/pages/be-a-distributor"
+    },
+    {
+      "type": "text",
+      "id": "button_2_label",
+      "label": {
+        "en_US": "Light button label",
+        "zh_TW": "Light button label",
+        "zh_CN": "Light button label",
+        "ms_MY": "Light button label"
+      },
+      "default": "Shop products"
+    },
+    {
+      "type": "text",
+      "id": "button_2_link",
+      "label": {
+        "en_US": "Light button link",
+        "zh_TW": "Light button link",
+        "zh_CN": "Light button link",
+        "ms_MY": "Light button link"
+      },
+      "default": "/collections/all"
+    },
+    {
+      "type": "image",
+      "id": "image",
+      "label": {
+        "en_US": "Sketch",
+        "zh_TW": "Sketch",
+        "zh_CN": "Sketch",
+        "ms_MY": "Sketch"
+      },
+      "default": "sketch-of-an-apollo-kopi-master-pouring-coffee-through-a-kop.webp",
+      "info": {
+        "en_US": "Starts with the picture from the theme. Upload a new one to replace it.",
+        "zh_TW": "Starts with the picture from the theme. Upload a new one to replace it.",
+        "zh_CN": "Starts with the picture from the theme. Upload a new one to replace it.",
+        "ms_MY": "Starts with the picture from the theme. Upload a new one to replace it."
+      }
+    },
+    {
+      "type": "text",
+      "id": "image_alt",
+      "label": {
+        "en_US": "Sketch description",
+        "zh_TW": "Sketch description",
+        "zh_CN": "Sketch description",
+        "ms_MY": "Sketch description"
+      },
+      "default": "Sketch of an Apollo kopi master pouring coffee through a kopi sock"
+    },
+    {
+      "type": "checkbox",
+      "id": "space_after",
+      "label": {
+        "en_US": "Space below",
+        "zh_TW": "Space below",
+        "zh_CN": "Space below",
+        "ms_MY": "Space below"
+      },
+      "default": true
+    }
+  ],
+  "presets": [
+    {
+      "name": {
+        "en_US": "Apollo: partner band",
+        "zh_TW": "Apollo: partner band",
+        "zh_CN": "Apollo: partner band",
+        "ms_MY": "Apollo: partner band"
+      },
+      "category": "Apollo"
+    }
+  ]
+}
+{% endschema %}

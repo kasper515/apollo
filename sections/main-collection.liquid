@@ -1,0 +1,57 @@
+{% assign pills_menu = section.settings.pills_menu %}
+{% assign pill_links = contents[pills_menu].links %}
+{% assign total = collection.products_count | default: collection.products.size %}
+<section style="padding:0"><div class="wrap">
+  <div class="crumb-bar"><nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a><span>/</span>{% if collection.handle == 'all' %}<span>{{ collection.title }}</span>{% else %}<a href="/collections/all">All products</a><span>/</span><span>{{ collection.title }}</span>{% endif %}</nav></div>
+  {% app_snippet 'collection/content_top' %}
+  <div class="coll-head"><h1 class="logo-type">{{ collection.title }}</h1>{% if collection.description != blank %}<div class="coll-desc">{{ collection.description }}</div>{% endif %}</div>
+  <nav class="pills" aria-label="Product categories">{% if pills_menu != blank and pill_links.size > 0 %}{% for link in pill_links %}<a href="{{ link.url }}"{% if link.url == collection.url %} aria-current="page"{% endif %}>{{ link.title | escape }}</a>{% endfor %}{% else %}<a href="/collections/all">All products</a><a href="/collections/kopi-o">Coffee</a><a href="/collections/belacan">Belacan</a><a href="/collections/kacang-kisar">Kacang Kisar</a><a href="/collections/local-beverage">Drinks</a><a href="/collections/local-snacks">Snacks</a><a href="/collections/grocery-items">Groceries</a>{% endif %}</nav>
+  <div class="toolbar"><span class="count">{{ total }} product{% if total != 1 %}s{% endif %}</span>
+    <label for="sort">Sort<select id="sort" data-sort-current="{{ collection.sort_by | default: collection.default_sort_by }}"><option value="featured">Featured</option><option value="price+asc">Price: low to high</option><option value="price+desc">Price: high to low</option><option value="title+asc">Name: A to Z</option><option value="date+desc">Newest</option></select></label></div>
+  {% app_snippet 'collection/content_center' %}
+  <div class="pgrid{% if section.settings.show_shop_tools == false %} no-tools{% endif %}" data-sortable data-server-sort>{% if collection.products.size > 0 %}{% for product in collection.products %}{% include 'product-card' %}{% endfor %}{% else %}<p class="shop-empty">No products in this collection yet.</p>{% endif %}</div>
+  {% if paginate.pages > 1 %}<div class="apollo-pagination">{% include 'pagination' %}</div>{% endif %}
+  {% app_snippet 'collection/content_bottom' %}
+</div></section>
+<div style="height:96px" aria-hidden="true"></div>
+
+{% schema %}
+{
+  "name": {
+    "en_US": "Collection",
+    "zh_TW": "Collection",
+    "zh_CN": "Collection",
+    "ms_MY": "Collection"
+  },
+  "settings": [
+    {
+      "type": "text",
+      "id": "pills_menu",
+      "label": {
+        "en_US": "Category pills menu handle",
+        "zh_TW": "Category pills menu handle",
+        "zh_CN": "Category pills menu handle",
+        "ms_MY": "Category pills menu handle"
+      },
+      "default": "shop-categories",
+      "info": {
+        "en_US": "Handle of a menu in Online Store > Navigation. Leave the menu empty to use the Apollo categories.",
+        "zh_TW": "Handle of a menu in Online Store > Navigation. Leave the menu empty to use the Apollo categories.",
+        "zh_CN": "Handle of a menu in Online Store > Navigation. Leave the menu empty to use the Apollo categories.",
+        "ms_MY": "Handle of a menu in Online Store > Navigation. Leave the menu empty to use the Apollo categories."
+      }
+    },
+    {
+      "type": "checkbox",
+      "id": "show_shop_tools",
+      "label": {
+        "en_US": "Show search box and format filter",
+        "zh_TW": "Show search box and format filter",
+        "zh_CN": "Show search box and format filter",
+        "ms_MY": "Show search box and format filter"
+      },
+      "default": true
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,1 @@
+{% if recommend.products and recommend.products.size > 0 %}{% for product in recommend.products limit: 4 %}{% include 'product-card' %}{% endfor %}{% endif %}

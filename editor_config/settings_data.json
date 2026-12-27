@@ -1,0 +1,789 @@
+{
+  "current": "editor",
+  "presets": {
+    "editor": {
+      "colors_solid_button_labels": "#FFFFFF",
+      "colors_accent_1": "#E5221E",
+      "colors_text": "#3A0607",
+      "colors_outline_button_labels": "#800D0F",
+      "colors_background_1": "#FFF4E0",
+      "gradient_background_1": "#FFF4E0",
+      "page_width": 1450,
+      "body_bg_image": "",
+      "bg_img_position": "top center",
+      "bg_img_repeat": 0,
+      "type_header_font": {
+        "category": "sans-serif",
+        "font_family": "Alata",
+        "font_id": 15,
+        "name": "Alata",
+        "title": "Alata",
+        "variant": "regular",
+        "variant_file": "https://fonts.gstatic.com/s/alata/v2/PbytFmztEwbIofe6xKcRQEOX.ttf"
+      },
+      "type_body_font": {
+        "category": "sans-serif",
+        "font_family": "Alata",
+        "font_id": 15,
+        "name": "Alata",
+        "title": "Alata",
+        "variant": "regular",
+        "variant_file": "https://fonts.gstatic.com/s/alata/v2/PbytFmztEwbIofe6xKcRQEOX.ttf"
+      },
+      "body_font_style": "normal",
+      "body_font_weight": "500",
+      "header_font_style": "normal",
+      "header_font_weight": "700",
+      "product_description_position": "bottom",
+      "logo_img": "",
+      "logo_width": 100,
+      "favicon_img": "",
+      "meta_img": "",
+      "use_original_image": 0,
+      "product_img_res": "grande",
+      "show_add_to_cart_button": 1,
+      "collection_show_variant_img": "1",
+      "sections": {
+        "header": {
+          "type": "header",
+          "settings": {
+            "logo": "",
+            "show_account": true,
+            "show_language": true,
+            "show_announcement": false,
+            "announcement_home_only": true,
+            "announcement_text": "Free delivery for orders over RM 100",
+            "announcement_link": "/collections/all"
+          }
+        },
+        "footer": {
+          "type": "footer",
+          "settings": {
+            "company_name": "Chua Hup Huat Sdn. Bhd.",
+            "address": "9557-C, Bukit Tempayan, Tangga Batu,<br>76400 Melaka, Malaysia.",
+            "show_halal": true,
+            "halal_text": "All products certified Halal<br>(MS 1500:2009)",
+            "explore_title": "Explore",
+            "products_title": "Products",
+            "products_menu": "footer-products",
+            "show_newsletter": true,
+            "newsletter_title": "Get kopi news",
+            "newsletter_text": "New products and promotions, straight to your inbox.",
+            "copyright": "Copyright © 2026 CHUA HUP HUAT SDN. BHD. [Reg. No. 199001000170 (191728-T)] All Rights Reserved"
+          }
+        },
+        "main-cart": {
+          "type": "main-cart",
+          "settings": {}
+        },
+        "main-cart-featured-collection": {
+          "type": "main-cart-featured-collection",
+          "settings": {
+            "title": "",
+            "collection__id": "feature-on-homepage",
+            "products_per_row": 4,
+            "products_to_show": 4,
+            "show_view_all": true,
+            "swipe_on_mobile": true,
+            "show_secondary_image": true,
+            "product_bg_color": "rgba(245, 245, 245, 1)",
+            "show_product_info": true
+          }
+        },
+        "apollo-shop-banners": {
+          "type": "apollo-shop-banners",
+          "settings": {
+            "show_on": "all"
+          },
+          "blocks_order": [
+            "apollo-shop-banners-0",
+            "apollo-shop-banners-zkjcxpffhx-1",
+            "apollo-shop-banners-44ilqodm9g-2",
+            "apollo-shop-banners-7kdnm8zsfh-3"
+          ],
+          "blocks": {
+            "apollo-shop-banners-0": {
+              "type": "banner",
+              "settings": {
+                "image": "crunchy-kacang-kisar-taste-of-proud-heritage-melaka-culture.jpg",
+                "alt": "Crunchy Kacang Kisar. Taste of proud heritage Melaka culture. Explore more.",
+                "link": "/collections/kacang-kisar"
+              }
+            },
+            "apollo-shop-banners-zkjcxpffhx-1": {
+              "type": "banner",
+              "settings": {
+                "image": "umami-belacan-taste-of-proud-heritage-melaka-culture-explore.jpg",
+                "alt": "Umami Belacan. Taste of proud heritage Melaka culture. Explore more.",
+                "link": "/collections/belacan"
+              }
+            },
+            "apollo-shop-banners-44ilqodm9g-2": {
+              "type": "best_sellers",
+              "settings": {
+                "image": "best-seller-products-1st-kopi-o-bold-aroma-timeless-taste-2n.jpg"
+              }
+            },
+            "apollo-shop-banners-7kdnm8zsfh-3": {
+              "type": "categories",
+              "settings": {
+                "image": "shop-by-category-kopi-o-belacan-kacang-kisar-local-beverage.jpg"
+              }
+            }
+          }
+        },
+        "main-collection": {
+          "type": "main-collection",
+          "settings": {
+            "pills_menu": "shop-categories",
+            "show_shop_tools": true
+          }
+        },
+        "main-product": {
+          "type": "main-product",
+          "settings": {
+            "tagline": "Factory direct from Melaka · Halal certified",
+            "show_halal_logo": true,
+            "rating": "4.8",
+            "perk_halal": "Halal certified (MS 1500:2009)",
+            "show_pack_size": true,
+            "pack_size_label": "Pack size:",
+            "pay_methods": "FPX, Visa, Mastercard, Touch 'n Go, GrabPay",
+            "delivery_line": "Delivery from RM 5, free over RM 100. Or pick up at our factory."
+          }
+        },
+        "apollo-sub-band": {
+          "type": "apollo-sub-band",
+          "settings": {
+            "show": true,
+            "heading": "Never run out of kopi",
+            "text": "Get your favourite Apollo products delivered every month. Pause, skip or change any time.",
+            "button_label": "See subscription",
+            "button_link": "/pages/subscription"
+          }
+        },
+        "apollo-related": {
+          "type": "apollo-related",
+          "settings": {
+            "show": true,
+            "heading": "You may also like",
+            "collection__id": "all"
+          }
+        },
+        "apollo-product-reviews": {
+          "type": "apollo-product-reviews",
+          "settings": {
+            "show": true,
+            "eyebrow": "From our Shopee store",
+            "heading": "What customers say",
+            "score": "4.8",
+            "banner_title": "out of 5 on Shopee",
+            "banner_text": "Example reviews. Real ones will be pulled from Apollo’s Shopee store.",
+            "example_badge": true
+          },
+          "blocks_order": [
+            "apollo-product-reviews-0",
+            "apollo-product-reviews-6kq8fdy6t1-1",
+            "apollo-product-reviews-nfycki59ck-2",
+            "apollo-product-reviews-ctpvcb0tfl-3"
+          ],
+          "blocks": {
+            "apollo-product-reviews-0": {
+              "type": "review",
+              "settings": {
+                "name": "Siti A.",
+                "platform": "shopee",
+                "stars": 5,
+                "text": "Bau kopi terus satu rumah! Tastes just like the kopitiam near my grandmother’s house in Melaka.",
+                "media_1": "apollo-kopi-o-bag-10-pack.webp",
+                "media_2": "",
+                "media_3": "",
+                "placeholder_media": false,
+                "footer": "Johor Bahru · Verified Shopee purchase · example"
+              }
+            },
+            "apollo-product-reviews-6kq8fdy6t1-1": {
+              "type": "review",
+              "settings": {
+                "name": "Mr. Tan",
+                "platform": "shopee",
+                "stars": 5,
+                "text": "Strong and smoky, perfect with condensed milk. Delivery to KL took 2 days and the pack was well sealed.",
+                "media_1": "",
+                "media_2": "",
+                "media_3": "",
+                "placeholder_media": false,
+                "footer": "Kuala Lumpur · Verified Shopee purchase · example"
+              }
+            },
+            "apollo-product-reviews-nfycki59ck-2": {
+              "type": "review",
+              "settings": {
+                "name": "Aisyah R.",
+                "platform": "shopee",
+                "stars": 4,
+                "text": "Very easy for the office pantry. Everyone keeps asking where I buy it. Will get the bigger pack next time.",
+                "media_1": "apollo-kopi-o-bag-10-pack.webp",
+                "media_2": "",
+                "media_3": "",
+                "placeholder_media": false,
+                "footer": "Shah Alam · Verified Shopee purchase · example"
+              }
+            },
+            "apollo-product-reviews-ctpvcb0tfl-3": {
+              "type": "review",
+              "settings": {
+                "name": "Uncle Lim",
+                "platform": "shopee",
+                "stars": 5,
+                "text": "Been drinking Apollo since the 80s. Same taste, still the best for kopi-O kau.",
+                "media_1": "",
+                "media_2": "",
+                "media_3": "",
+                "placeholder_media": false,
+                "footer": "Melaka · Verified Shopee purchase · example"
+              }
+            }
+          }
+        },
+        "apollo-page-our-story": {
+          "type": "apollo-page-our-story",
+          "settings": {
+            "heading": "Pioneers of <em class=\"logo-type\">Belacan</em> &amp; Kopi-O",
+            "intro": "From the fishing villages of Melaka to kopitiams across southern Malaysia, Chua Hup Huat has roasted traditional kopi since 1969 and crafted belacan since 1979.",
+            "hero_image": "story-3-new-factory.jpg",
+            "show_page_content": false
+          }
+        },
+        "apollo-page-where-to-buy": {
+          "type": "apollo-page-where-to-buy",
+          "settings": {
+            "heading": "Where to buy",
+            "intro": "Buy Apollo online, at shops across southern Malaysia, or straight from our factory in Tangga Batu, Melaka.",
+            "show_page_content": false
+          }
+        },
+        "apollo-page-distributor": {
+          "type": "apollo-page-distributor",
+          "settings": {
+            "heading": "Be a distributor",
+            "intro": "Bring Apollo's kopi, belacan and pantry staples to your customers, with wholesale supply and OEM packing from our Halal-certified factory in Melaka.",
+            "show_page_content": false
+          }
+        },
+        "apollo-page-talk-to-us": {
+          "type": "apollo-page-talk-to-us",
+          "settings": {
+            "heading": "Talk to us",
+            "intro": "Visit us in Tangga Batu, Melaka, partner with us on OEM packing, repacking and wholesale, or simply send us a message.",
+            "show_page_content": false
+          }
+        },
+        "apollo-page-subscription": {
+          "type": "apollo-page-subscription",
+          "settings": {
+            "heading": "Subscription",
+            "intro": "Never run out of kopi. Pick your Apollo products once and we deliver them every month, straight from our factory.",
+            "show_page_content": false
+          }
+        },
+        "1767000000000": {
+          "type": "apollo-hero-slider",
+          "settings": {
+            "label": "Apollo highlights"
+          },
+          "blocks_order": [
+            "1767000000000-0",
+            "1767000000000-f2mytj3nno-1",
+            "1767000000000-3uvepj1i4r-2"
+          ],
+          "blocks": {
+            "1767000000000-0": {
+              "type": "slide",
+              "settings": {
+                "video": "story-4-instant-kopi.mp4",
+                "image": "story-4-instant-kopi-poster.jpg",
+                "eyebrow": "Since 1969 · Tangga Batu, Melaka",
+                "heading": "Authentic <span style=\"white-space:nowrap\"><em class=\"logo-type\">flavours</em>,</span> since 1969",
+                "text": "Roasted the traditional way in Melaka since 1969: dark, smoky kopi that fills the kitchen with the smell of the kopitiam.",
+                "button_1_label": "Shop kopi",
+                "button_1_link": "/collections/all",
+                "button_2_label": "Our story",
+                "button_2_link": "#who"
+              }
+            },
+            "1767000000000-f2mytj3nno-1": {
+              "type": "slide",
+              "settings": {
+                "video": "story-2-belacan.mp4",
+                "image": "story-2-belacan-poster.jpg",
+                "eyebrow": "Our heritage",
+                "heading": "Pioneers of <em class=\"logo-type\">Belacan</em> &amp; <em class=\"logo-type\">Kopi-O</em>",
+                "text": "From a Melaka fishing village to kitchens across southern Malaysia, Chua Hup Huat has made coffee since 1969 and belacan since 1979.",
+                "button_1_label": "Our story",
+                "button_1_link": "/pages/our-story",
+                "button_2_label": "Belacan",
+                "button_2_link": "/collections/belacan"
+              }
+            },
+            "1767000000000-3uvepj1i4r-2": {
+              "type": "slide",
+              "settings": {
+                "video": "story-5-packing.mp4",
+                "image": "story-5-packing-poster.jpg",
+                "eyebrow": "Traditional coffee",
+                "heading": "Roasted <em class=\"logo-type\">Kopi-O</em>",
+                "text": "Every coffee <b>freshly roasted</b>, packed from factory direct to your doorstep.",
+                "button_1_label": "Shop Kopi-O",
+                "button_1_link": "/collections/kopi-o",
+                "button_2_label": "All products",
+                "button_2_link": "/collections/all"
+              }
+            }
+          }
+        },
+        "1767000001000": {
+          "type": "apollo-cert-strip",
+          "settings": {
+            "label": "Certified and recognised"
+          },
+          "blocks_order": [
+            "1767000001000-0",
+            "1767000001000-mtgkt0xnjo-1",
+            "1767000001000-v07ums1nn9-2",
+            "1767000001000-kh70qt1tf0-3",
+            "1767000001000-5mhhhub8ps-4",
+            "1767000001000-dckxwjt226-5"
+          ],
+          "blocks": {
+            "1767000001000-0": {
+              "type": "award",
+              "settings": {
+                "image": "halal-malaysia-ms-1500.webp",
+                "caption": "Halal Malaysia (MS 1500)"
+              }
+            },
+            "1767000001000-mtgkt0xnjo-1": {
+              "type": "award",
+              "settings": {
+                "image": "mesti-food-safety.webp",
+                "caption": "MeSTI food safety"
+              }
+            },
+            "1767000001000-v07ums1nn9-2": {
+              "type": "award",
+              "settings": {
+                "image": "buatan-malaysia.webp",
+                "caption": "Buatan Malaysia"
+              }
+            },
+            "1767000001000-kh70qt1tf0-3": {
+              "type": "award",
+              "settings": {
+                "image": "asia-pacific-top-excellence-brand.webp",
+                "caption": "Asia Pacific Top Excellence Brand"
+              }
+            },
+            "1767000001000-5mhhhub8ps-4": {
+              "type": "award",
+              "settings": {
+                "image": "asia-pacific-super-health-brand.webp",
+                "caption": "Asia Pacific Super Health Brand"
+              }
+            },
+            "1767000001000-dckxwjt226-5": {
+              "type": "award",
+              "settings": {
+                "image": "honesty-enterprise-keris-award-2010.webp",
+                "caption": "Honesty Enterprise Keris Award 2010"
+              }
+            }
+          }
+        },
+        "1767000002000": {
+          "type": "apollo-who",
+          "settings": {
+            "anchor": "who",
+            "background": "#800D0F",
+            "eyebrow": "Since 1969",
+            "heading": "Who is Apollo",
+            "text_1": "Since 1969, our family has roasted kopi in Melaka the way kopitiams like it: dark, smoky and strong enough for a thick cup with condensed milk. We still roast, grind and pack it ourselves, in our own Halal-certified factory in Tangga Batu.",
+            "text_2": "Established in 1969, Chua Hup Huat Sdn. Bhd. and its stapled brands of coffee and tea have become, over generations, a household name across the southern region of Malaysia.",
+            "fact_1": "Traditional roasting, perfected over generations",
+            "fact_2": "All products certified Halal (MS 1500:2009)",
+            "fact_3": "A household name across southern Malaysia",
+            "button_label": "Read our story",
+            "button_link": "/pages/our-story",
+            "image": "story-5-packing-poster.jpg",
+            "image_alt": "An Apollo roaster stirring freshly roasted coffee beans",
+            "stamp_year": "1969",
+            "stamp_place": "Melaka"
+          }
+        },
+        "1767000003000": {
+          "type": "apollo-record",
+          "settings": {
+            "video": "story-1-first-cup.mp4",
+            "poster": "story-1-first-cup-poster.jpg",
+            "eyebrow": "Our track record",
+            "heading": "Recognising our excellence",
+            "lead": "Apollo Coffee meets the highest industry standards, ensuring quality, safety and consistency in every blend."
+          },
+          "blocks_order": [
+            "1767000003000-0",
+            "1767000003000-60nw3tjk8w-1",
+            "1767000003000-gal3bkyjie-2",
+            "1767000003000-o8uo7rmar3-3",
+            "1767000003000-jo8q3fat04-4"
+          ],
+          "blocks": {
+            "1767000003000-0": {
+              "type": "stat",
+              "settings": {
+                "icon": "roaster",
+                "number": "1969",
+                "label": "Established in Melaka"
+              }
+            },
+            "1767000003000-60nw3tjk8w-1": {
+              "type": "stat",
+              "settings": {
+                "icon": "award",
+                "number": "57",
+                "label": "Years of experience"
+              }
+            },
+            "1767000003000-gal3bkyjie-2": {
+              "type": "stat",
+              "settings": {
+                "icon": "range",
+                "number": "6",
+                "label": "Product ranges"
+              }
+            },
+            "1767000003000-o8uo7rmar3-3": {
+              "type": "stat",
+              "settings": {
+                "icon": "bean",
+                "number": "50",
+                "label": "Products"
+              }
+            },
+            "1767000003000-jo8q3fat04-4": {
+              "type": "stat",
+              "settings": {
+                "icon": "factory",
+                "number": "3×",
+                "label": "Plant capacity since 1990"
+              }
+            }
+          }
+        },
+        "1767000004000": {
+          "type": "apollo-product-carousel",
+          "settings": {
+            "collection__id": "kopi-o",
+            "limit": 14,
+            "eyebrow": "Our coffee",
+            "heading": "Kopi, the way Melaka drinks it",
+            "lead": "Traditional roasted Kopi-O, easy coffee bags and instant mixes, roasted and packed in Tangga Batu since 1969.",
+            "link_label": "Shop all coffee",
+            "link": ""
+          }
+        },
+        "1767000005000": {
+          "type": "apollo-category-tiles",
+          "settings": {
+            "eyebrow": "Beyond coffee",
+            "heading": "More from our kitchen",
+            "lead": "Belacan, kacang kisar and pantry staples from the Chua Hup Huat family.",
+            "link_label": "Shop all products",
+            "link": "/collections/all"
+          },
+          "blocks_order": [
+            "1767000005000-0",
+            "1767000005000-hv0nboe8lb-1",
+            "1767000005000-xw58ioyk4j-2",
+            "1767000005000-0ir1ooz004-3"
+          ],
+          "blocks": {
+            "1767000005000-0": {
+              "type": "tile",
+              "settings": {
+                "collection__id": "belacan",
+                "title": "Belacan",
+                "text": "A taste of Malaysian cooking",
+                "image": "belacan-cap-ketam.webp",
+                "count_text": "9 products",
+                "link": "",
+                "color_1": "#9b1b16",
+                "color_2": "#5e0709"
+              }
+            },
+            "1767000005000-hv0nboe8lb-1": {
+              "type": "tile",
+              "settings": {
+                "collection__id": "kacang-kisar",
+                "title": "Kacang Kisar",
+                "text": "The soul of satay sauce",
+                "image": "roasted-peanut-500gm-thumb.webp",
+                "count_text": "3 products",
+                "link": "",
+                "color_1": "#c9852f",
+                "color_2": "#7a4a1c"
+              }
+            },
+            "1767000005000-xw58ioyk4j-2": {
+              "type": "tile",
+              "settings": {
+                "collection__id": "local-snacks",
+                "title": "Snacks",
+                "text": "Classic treats, made easy",
+                "image": "cap-ketam-agar-agar-20gm-thumb.webp",
+                "count_text": "2 products",
+                "link": "",
+                "color_1": "#e5221e",
+                "color_2": "#9b1b16"
+              }
+            },
+            "1767000005000-0ir1ooz004-3": {
+              "type": "tile",
+              "settings": {
+                "collection__id": "grocery-items",
+                "title": "Groceries",
+                "text": "Pantry staples you can trust",
+                "image": "cap-ketam-soh-hoon-50gm-thumb.webp",
+                "count_text": "3 products",
+                "link": "",
+                "color_1": "#3f5f2a",
+                "color_2": "#22361a"
+              }
+            }
+          }
+        },
+        "1767000006000": {
+          "type": "apollo-brands",
+          "settings": {
+            "eyebrow": "The Chua Hup Huat family",
+            "heading": "Our brands"
+          },
+          "blocks_order": [
+            "1767000006000-0",
+            "1767000006000-k710x142zj-1",
+            "1767000006000-si5h6eah76-2",
+            "1767000006000-zoo9f6cexf-3",
+            "1767000006000-f37dwbnz89-4",
+            "1767000006000-0qawfpu4mq-5"
+          ],
+          "blocks": {
+            "1767000006000-0": {
+              "type": "brand",
+              "settings": {
+                "image": "brand-apollo.webp",
+                "name": "Apollo",
+                "link": ""
+              }
+            },
+            "1767000006000-k710x142zj-1": {
+              "type": "brand",
+              "settings": {
+                "image": "apollo-seal.webp",
+                "name": "Apollo seal",
+                "link": ""
+              }
+            },
+            "1767000006000-si5h6eah76-2": {
+              "type": "brand",
+              "settings": {
+                "image": "barliecaf.webp",
+                "name": "BarlieCafé",
+                "link": ""
+              }
+            },
+            "1767000006000-zoo9f6cexf-3": {
+              "type": "brand",
+              "settings": {
+                "image": "wawasan-cap-kapal.webp",
+                "name": "Wawasan Cap Kapal",
+                "link": ""
+              }
+            },
+            "1767000006000-f37dwbnz89-4": {
+              "type": "brand",
+              "settings": {
+                "image": "belacan-cap-ketam-2.webp",
+                "name": "Belacan Cap Ketam",
+                "link": ""
+              }
+            },
+            "1767000006000-0qawfpu4mq-5": {
+              "type": "brand",
+              "settings": {
+                "image": "cap-beca.webp",
+                "name": "Cap Beca",
+                "link": ""
+              }
+            }
+          }
+        },
+        "1767000007000": {
+          "type": "apollo-reviews",
+          "settings": {
+            "eyebrow": "What our customers say",
+            "heading": "Marketplace reviews",
+            "banner_title": "Shopee, TikTok &amp; Lazada highlights",
+            "banner_text": "All reviews are curated from our official marketplace stores.",
+            "show_logos": true
+          },
+          "blocks_order": [
+            "1767000007000-0",
+            "1767000007000-8pgog9e828-1",
+            "1767000007000-p4li8zkc9j-2",
+            "1767000007000-5uilve06r4-3",
+            "1767000007000-wjzl5v4knn-4",
+            "1767000007000-l93i9ipk9l-5"
+          ],
+          "blocks": {
+            "1767000007000-0": {
+              "type": "review",
+              "settings": {
+                "name": "Customer name",
+                "platform": "shopee",
+                "stars": 0,
+                "text": "Paste a real review from the official Shopee store here.",
+                "media_1": "",
+                "media_2": "",
+                "media_3": "",
+                "placeholder_media": true,
+                "footer": "Review slot 1 · to be filled before launch"
+              }
+            },
+            "1767000007000-8pgog9e828-1": {
+              "type": "review",
+              "settings": {
+                "name": "Customer name",
+                "platform": "tiktok",
+                "stars": 0,
+                "text": "Paste a real review from the official TikTok Shop store here.",
+                "media_1": "",
+                "media_2": "",
+                "media_3": "",
+                "placeholder_media": true,
+                "footer": "Review slot 2 · to be filled before launch"
+              }
+            },
+            "1767000007000-p4li8zkc9j-2": {
+              "type": "review",
+              "settings": {
+                "name": "Customer name",
+                "platform": "lazada",
+                "stars": 0,
+                "text": "Paste a real review from the official Lazada store here.",
+                "media_1": "",
+                "media_2": "",
+                "media_3": "",
+                "placeholder_media": false,
+                "footer": "Review slot 3 · to be filled before launch"
+              }
+            },
+            "1767000007000-5uilve06r4-3": {
+              "type": "review",
+              "settings": {
+                "name": "Customer name",
+                "platform": "shopee",
+                "stars": 0,
+                "text": "Paste a real review from the official Shopee store here.",
+                "media_1": "",
+                "media_2": "",
+                "media_3": "",
+                "placeholder_media": true,
+                "footer": "Review slot 4 · to be filled before launch"
+              }
+            },
+            "1767000007000-wjzl5v4knn-4": {
+              "type": "review",
+              "settings": {
+                "name": "Customer name",
+                "platform": "tiktok",
+                "stars": 0,
+                "text": "Paste a real review from the official TikTok Shop store here.",
+                "media_1": "",
+                "media_2": "",
+                "media_3": "",
+                "placeholder_media": true,
+                "footer": "Review slot 5 · to be filled before launch"
+              }
+            },
+            "1767000007000-l93i9ipk9l-5": {
+              "type": "review",
+              "settings": {
+                "name": "Customer name",
+                "platform": "lazada",
+                "stars": 0,
+                "text": "Paste a real review from the official Lazada store here.",
+                "media_1": "",
+                "media_2": "",
+                "media_3": "",
+                "placeholder_media": false,
+                "footer": "Review slot 6 · to be filled before launch"
+              }
+            }
+          }
+        },
+        "1767000008000": {
+          "type": "apollo-partner-band",
+          "settings": {
+            "anchor": "",
+            "eyebrow": "Partner with us",
+            "heading": "Let's talk",
+            "text": "Through Global Packing Enterprise, we pack for other companies and retail brands, with unique, uncompromised tastes and fast packing capacity.",
+            "button_1_label": "Partner with us",
+            "button_1_link": "/pages/be-a-distributor",
+            "button_2_label": "Shop products",
+            "button_2_link": "/collections/all",
+            "image": "sketch-of-an-apollo-kopi-master-pouring-coffee-through-a-kop.webp",
+            "image_alt": "Sketch of an Apollo kopi master pouring coffee through a kopi sock",
+            "space_after": true
+          }
+        },
+        "1767000009000": {
+          "type": "apollo-visit",
+          "settings": {
+            "eyebrow": "Talk to us",
+            "heading": "Visit Us",
+            "address": "Chua Hup Huat Sdn. Bhd.<br>9557-C, Bukit Tempayan, Tangga Batu,<br>76400 Melaka, Malaysia.",
+            "button_label": "Where to find us",
+            "button_link": "/pages/talk-to-us",
+            "map_query": "9557-C, Bukit Tempayan, Tangga Batu, 76400 Melaka, Malaysia",
+            "map_label": "9557-C, Bukit Tempayan, Tangga Batu"
+          }
+        }
+      },
+      "content_for_index": [
+        "1767000000000",
+        "1767000001000",
+        "1767000002000",
+        "1767000003000",
+        "1767000004000",
+        "1767000005000",
+        "1767000006000",
+        "1767000007000",
+        "1767000008000",
+        "1767000009000"
+      ],
+      "placeholder": {
+        "featured_single_product": "https://s3-ap-southeast-1.amazonaws.com/eesb.themes/onboarding/candy/en_placeholder_featured-single-product.jpg",
+        "featured_blog": "https://s3-ap-southeast-1.amazonaws.com/eesb.themes/onboarding/candy/en_placeholder_featured-blog.jpg"
+      },
+      "apollo_contact_email": "barlicafe@gmail.com",
+      "apollo_phone": "+606-351 1287",
+      "apollo_whatsapp": "",
+      "apollo_newsletter_url": "",
+      "apollo_shopee_url": "",
+      "apollo_tiktok_url": "",
+      "apollo_lazada_url": "",
+      "apollo_lang_bm_url": "",
+      "apollo_lang_zh_url": ""
+    }
+  }
+}

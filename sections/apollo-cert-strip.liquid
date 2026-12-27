@@ -1,0 +1,74 @@
+<section class="cert-strip" aria-label="{{ section.settings.label | escape }}">
+  <div class="wrap"><p class="cs-label">{{ section.settings.label }}</p><div class="awards">{% for block_handle in section.blocks_order %}{% assign b = section.blocks[block_handle] %}<figure><div class="tile"><img src="{% include 'apollo-src', src: b.settings.image %}" alt="{{ b.settings.caption | escape }}" loading="lazy"></div><figcaption>{{ b.settings.caption }}</figcaption></figure>{% endfor %}</div></div>
+</section>
+
+{% schema %}
+{
+  "name": {
+    "en_US": "Apollo: certifications",
+    "zh_TW": "Apollo: certifications",
+    "zh_CN": "Apollo: certifications",
+    "ms_MY": "Apollo: certifications"
+  },
+  "max_blocks": 12,
+  "settings": [
+    {
+      "type": "text",
+      "id": "label",
+      "label": {
+        "en_US": "Label",
+        "zh_TW": "Label",
+        "zh_CN": "Label",
+        "ms_MY": "Label"
+      },
+      "default": "Certified and recognised"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "award",
+      "name": {
+        "en_US": "Certificate or award",
+        "zh_TW": "Certificate or award",
+        "zh_CN": "Certificate or award",
+        "ms_MY": "Certificate or award"
+      },
+      "settings": [
+        {
+          "type": "image",
+          "id": "image",
+          "label": {
+            "en_US": "Logo",
+            "zh_TW": "Logo",
+            "zh_CN": "Logo",
+            "ms_MY": "Logo"
+          },
+          "default": ""
+        },
+        {
+          "type": "text",
+          "id": "caption",
+          "label": {
+            "en_US": "Caption",
+            "zh_TW": "Caption",
+            "zh_CN": "Caption",
+            "ms_MY": "Caption"
+          },
+          "default": ""
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": {
+        "en_US": "Apollo: certifications",
+        "zh_TW": "Apollo: certifications",
+        "zh_CN": "Apollo: certifications",
+        "ms_MY": "Apollo: certifications"
+      },
+      "category": "Apollo"
+    }
+  ]
+}
+{% endschema %}

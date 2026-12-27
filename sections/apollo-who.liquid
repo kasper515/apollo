@@ -1,0 +1,215 @@
+<section id="{{ section.settings.anchor }}" class="who-wrap who-red" style="background:{{ section.settings.background }}">
+  <div class="wrap who">
+    <div class="copy">
+      <div class="sec-title"><p class="eyebrow" style="color:#F9E22F">{{ section.settings.eyebrow }}</p><h2>{{ section.settings.heading }}</h2></div>
+      {% if section.settings.text_1 != blank %}<p>{{ section.settings.text_1 }}</p>{% endif %}
+      {% if section.settings.text_2 != blank %}<p>{{ section.settings.text_2 }}</p>{% endif %}
+      <ul class="facts">
+        {% if section.settings.fact_1 != blank %}<li><svg class="ico" width="56" height="56" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 54h28l-3-27H21z"/><path d="M21 27c2-6 20-6 22 0"/><path d="M29 19h6v3h-6z"/><path d="M43 31c6 0 9 4 9 10s-3 10-6 12"/><path d="M20 33C13 31 9 25 6 18"/><path d="M22 40h20"/></svg>{{ section.settings.fact_1 }}</li>{% endif %}
+        {% if section.settings.fact_2 != blank %}<li><img class="ico halal" src="{{ 'halal-icon-yellow.webp' | asset_url }}" alt="Halal Malaysia logo">{{ section.settings.fact_2 }}</li>{% endif %}
+        {% if section.settings.fact_3 != blank %}<li><svg class="ico" width="56" height="56" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 56V22l24-12 24 12v34"/><path d="M8 22h48"/><path d="M15 56V41a6 6 0 0 1 12 0v15M37 56V41a6 6 0 0 1 12 0v15"/><path d="M17 26h8v8h-8zM39 26h8v8h-8z"/><path d="M4 56h56"/></svg>{{ section.settings.fact_3 }}</li>{% endif %}
+      </ul>
+      {% if section.settings.button_label != blank %}<div><a class="btn btn-yellow" href="{{ section.settings.button_link }}">{{ section.settings.button_label }}</a></div>{% endif %}
+    </div>
+    <div class="visual">
+      <div class="frame" aria-hidden="true"></div>
+      <img class="photo" src="{% include 'apollo-src', src: section.settings.image %}" alt="{{ section.settings.image_alt | escape }}" style="object-position:72% 40%" loading="lazy">
+      <div class="stamp" aria-hidden="true"><div><small>Est.</small><b>{{ section.settings.stamp_year }}</b><small>{{ section.settings.stamp_place }}</small></div></div>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": {
+    "en_US": "Apollo: who is Apollo",
+    "zh_TW": "Apollo: who is Apollo",
+    "zh_CN": "Apollo: who is Apollo",
+    "ms_MY": "Apollo: who is Apollo"
+  },
+  "settings": [
+    {
+      "type": "text",
+      "id": "anchor",
+      "label": {
+        "en_US": "Anchor (for #links)",
+        "zh_TW": "Anchor (for #links)",
+        "zh_CN": "Anchor (for #links)",
+        "ms_MY": "Anchor (for #links)"
+      },
+      "default": "who"
+    },
+    {
+      "type": "color",
+      "id": "background",
+      "label": {
+        "en_US": "Background",
+        "zh_TW": "Background",
+        "zh_CN": "Background",
+        "ms_MY": "Background"
+      },
+      "default": "#800D0F"
+    },
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": {
+        "en_US": "Small line above the heading",
+        "zh_TW": "Small line above the heading",
+        "zh_CN": "Small line above the heading",
+        "ms_MY": "Small line above the heading"
+      },
+      "default": "Since 1969"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": {
+        "en_US": "Heading",
+        "zh_TW": "Heading",
+        "zh_CN": "Heading",
+        "ms_MY": "Heading"
+      },
+      "default": "Who is Apollo"
+    },
+    {
+      "type": "text",
+      "id": "text_1",
+      "label": {
+        "en_US": "Paragraph 1",
+        "zh_TW": "Paragraph 1",
+        "zh_CN": "Paragraph 1",
+        "ms_MY": "Paragraph 1"
+      },
+      "default": "Since 1969, our family has roasted kopi in Melaka the way kopitiams like it: dark, smoky and strong enough for a thick cup with condensed milk. We still roast, grind and pack it ourselves, in our own Halal-certified factory in Tangga Batu."
+    },
+    {
+      "type": "text",
+      "id": "text_2",
+      "label": {
+        "en_US": "Paragraph 2",
+        "zh_TW": "Paragraph 2",
+        "zh_CN": "Paragraph 2",
+        "ms_MY": "Paragraph 2"
+      },
+      "default": "Established in 1969, Chua Hup Huat Sdn. Bhd. and its stapled brands of coffee and tea have become, over generations, a household name across the southern region of Malaysia."
+    },
+    {
+      "type": "text",
+      "id": "fact_1",
+      "label": {
+        "en_US": "Fact 1",
+        "zh_TW": "Fact 1",
+        "zh_CN": "Fact 1",
+        "ms_MY": "Fact 1"
+      },
+      "default": "Traditional roasting, perfected over generations"
+    },
+    {
+      "type": "text",
+      "id": "fact_2",
+      "label": {
+        "en_US": "Fact 2 (Halal icon)",
+        "zh_TW": "Fact 2 (Halal icon)",
+        "zh_CN": "Fact 2 (Halal icon)",
+        "ms_MY": "Fact 2 (Halal icon)"
+      },
+      "default": "All products certified Halal (MS 1500:2009)"
+    },
+    {
+      "type": "text",
+      "id": "fact_3",
+      "label": {
+        "en_US": "Fact 3",
+        "zh_TW": "Fact 3",
+        "zh_CN": "Fact 3",
+        "ms_MY": "Fact 3"
+      },
+      "default": "A household name across southern Malaysia"
+    },
+    {
+      "type": "text",
+      "id": "button_label",
+      "label": {
+        "en_US": "Button label",
+        "zh_TW": "Button label",
+        "zh_CN": "Button label",
+        "ms_MY": "Button label"
+      },
+      "default": "Read our story"
+    },
+    {
+      "type": "text",
+      "id": "button_link",
+      "label": {
+        "en_US": "Button link",
+        "zh_TW": "Button link",
+        "zh_CN": "Button link",
+        "ms_MY": "Button link"
+      },
+      "default": "/pages/our-story"
+    },
+    {
+      "type": "image",
+      "id": "image",
+      "label": {
+        "en_US": "Photo",
+        "zh_TW": "Photo",
+        "zh_CN": "Photo",
+        "ms_MY": "Photo"
+      },
+      "default": "story-5-packing-poster.jpg",
+      "info": {
+        "en_US": "Starts with the picture from the theme. Upload a new one to replace it.",
+        "zh_TW": "Starts with the picture from the theme. Upload a new one to replace it.",
+        "zh_CN": "Starts with the picture from the theme. Upload a new one to replace it.",
+        "ms_MY": "Starts with the picture from the theme. Upload a new one to replace it."
+      }
+    },
+    {
+      "type": "text",
+      "id": "image_alt",
+      "label": {
+        "en_US": "Photo description",
+        "zh_TW": "Photo description",
+        "zh_CN": "Photo description",
+        "ms_MY": "Photo description"
+      },
+      "default": "An Apollo roaster stirring freshly roasted coffee beans"
+    },
+    {
+      "type": "text",
+      "id": "stamp_year",
+      "label": {
+        "en_US": "Stamp year",
+        "zh_TW": "Stamp year",
+        "zh_CN": "Stamp year",
+        "ms_MY": "Stamp year"
+      },
+      "default": "1969"
+    },
+    {
+      "type": "text",
+      "id": "stamp_place",
+      "label": {
+        "en_US": "Stamp place",
+        "zh_TW": "Stamp place",
+        "zh_CN": "Stamp place",
+        "ms_MY": "Stamp place"
+      },
+      "default": "Melaka"
+    }
+  ],
+  "presets": [
+    {
+      "name": {
+        "en_US": "Apollo: who is Apollo",
+        "zh_TW": "Apollo: who is Apollo",
+        "zh_CN": "Apollo: who is Apollo",
+        "ms_MY": "Apollo: who is Apollo"
+      },
+      "category": "Apollo"
+    }
+  ]
+}
+{% endschema %}

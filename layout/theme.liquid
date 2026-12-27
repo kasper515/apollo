@@ -1,0 +1,149 @@
+<!doctype html>
+<html class="no-js" lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+
+  {% if settings.favicon_img != blank %}
+    <link rel="icon" href="{{ settings.favicon_img }}">
+  {% else %}
+    <link rel="icon" href="{{ 'apollo-seal.webp' | asset_url }}">
+  {% endif %}
+
+  <title>
+  {{ page_title | escape }}{% if current_tags %}{% assign meta_tags = current_tags | join: ', ' %} &ndash; {{ 'general.meta.tags' | t: meta_tags }}{% endif %}{% if current_page != 1 and current_page != blank %} &ndash; {{ 'general.meta.page' | t: current_page }}{% endif %}{% unless page_title contains shop.name %} &ndash; {{ shop.name | escape }}{% endunless %}
+  </title>
+
+  {% if page_description %}
+    <meta name="description" content="{{ page_description | escape }}">
+  {% endif %}
+
+  {% include 'social-meta-tags' %}
+
+  <link rel="canonical" href="{{ canonical_url }}">
+  <meta name="theme-color" content="#800D0F">
+
+  {{ '//ajax.googleapis.com/ajax/libs/jquery/1.11.0/jquery.min.js' | script_tag }}
+
+  {{ content_for_header }}
+
+  <script src="{{ 'global.js' | asset_url }}" defer="defer"></script>
+
+  {% if template contains 'customers' %}
+    {{ 'shop_common.js' | global_asset_url | script_tag }}
+    {{ 'customer_area.js' | global_asset_url | script_tag }}
+  {% endif %}
+
+  {{ 'storefront.js' | global_asset_url | script_tag }}
+
+  {% comment %}
+    Apollo pages (home, product, collection, our pages) are styled only by apollo.css.
+    The account, cart, search, blog and store-locator pages keep EasyStore's base styles
+    from the Koji theme, with apollo.css loaded after them for the header, footer and brand.
+  {% endcomment %}
+  {% assign apollo_only = false %}
+  {% if template == 'home' or template == 'search' or template contains 'product' or template contains 'collection' or template contains 'page' %}
+    {% assign apollo_only = true %}
+  {% endif %}
+
+  {% unless apollo_only %}
+    <style>
+      :root {
+        --font-body-family: 'Poppins', system-ui, sans-serif;
+        --font-body-style: normal;
+        --font-body-weight: 400;
+        --font-heading-family: 'Apollo Bookman', Georgia, serif;
+        --font-heading-style: normal;
+        --font-heading-weight: 700;
+        --color-heading-text: 58,6,7;
+        --color-base-text: 58,6,7;
+        --color-base-background-1: 255,244,224;
+        --color-base-background-2: 255,244,224;
+        --color-base-solid-button-labels: 255,255,255;
+        --color-base-outline-button-labels: 128,13,15;
+        --color-base-accent-1: 229,34,30;
+        --color-base-accent-2: 128,13,15;
+        --payment-terms-background-color: 255,244,224;
+        --gradient-base-background-1: 255,244,224;
+        --gradient-base-background-2: 255,244,224;
+        --gradient-base-accent-1: 229,34,30;
+        --gradient-base-accent-2: 128,13,15;
+        --page-width: 120rem;
+      }
+      *, *::before, *::after { box-sizing: inherit; }
+      html { box-sizing: border-box; font-size: 62.5%; height: 100%; }
+      body {
+        min-height: 100%;
+        margin: 0;
+        font-size: 1.5rem;
+        line-height: 1.8;
+        font-family: var(--font-body-family);
+      }
+    </style>
+    {{ 'base.css' | asset_url | stylesheet_tag }}
+  {% endunless %}
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap">
+  <style>
+    @font-face{font-family:"Apollo Bookman";src:url({{ 'apollo-bookman.woff2' | asset_url }}) format("woff2");font-weight:700;font-style:normal;font-display:swap}
+  </style>
+  {{ 'apollo.css' | asset_url | stylesheet_tag }}
+  {{ 'apollo-easystore.css' | asset_url | stylesheet_tag }}
+  {% unless apollo_only %}
+    {{ 'apollo-platform.css' | asset_url | stylesheet_tag }}
+  {% endunless %}
+
+  {% app_snippet 'global/head' %}
+
+  <script>document.documentElement.className = document.documentElement.className.replace('no-js', 'js');</script>
+</head>
+
+<body id="{{ page_title | handle }}" class="apollo {% if customer %}customer-logged-in {% endif %}template-{{ template | replace: '.', ' ' | truncatewords: 1, '' | handle }}{% unless apollo_only %} apollo-platform{% endunless %}"{% if template == 'home' or template contains 'page' %} data-draw{% endif %}>
+
+  {% app_snippet 'global/body_start' %}
+
+  {% section 'header' %}
+  <main id="MainContent" class="content-for-layout focus-none" role="main" tabindex="-1">
+    {% app_snippet 'global/content_top' %}
+    {{ content_for_layout }}
+    {% app_snippet 'global/content_bottom' %}
+  </main>
+  {% section 'footer' %}
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  {% include 'currencies' %}
+
+  <script>
+    window.variantStrings = {
+      addToCart: `{{ 'products.product.add_to_cart' | t }}`,
+      updateCart: `{{ 'cart.general.update' | t }}`,
+      soldOut: `{{ 'products.product.sold_out' | t }}`,
+      unavailable: `{{ 'products.product.unavailable' | t }}`,
+    }
+    window.accessibilityStrings = {
+      shareSuccess: `{{ 'general.social.copied_success_message' | t }}`,
+    }
+    window.promotionStrings = {
+      title: `{{ 'products.product.promotion' | t }}`,
+    }
+    window.productSettings = {
+      variantOptionsDisplay: `{{ settings.sections.main-product.settings.variant_options_display | _default: 'radio' }}`,
+    }
+    window.apolloSettings = {
+      contactEmail: {{ settings.apollo_contact_email | default: 'barlicafe@gmail.com' | json }},
+      whatsapp: {{ settings.apollo_whatsapp | json }},
+      newsletterUrl: {{ settings.apollo_newsletter_url | json }},
+      langBm: {{ settings.apollo_lang_bm_url | json }},
+      langZh: {{ settings.apollo_lang_zh_url | json }},
+      cartUrl: '/cart'
+    }
+  </script>
+  <script src="{{ 'apollo.js' | asset_url }}" defer="defer"></script>
+
+  {% app_snippet 'global/body_end' %}
+</body>
+</html>

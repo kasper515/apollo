@@ -1,0 +1,10 @@
+<section style="padding:0"><div class="wrap">
+  <div class="crumb-bar"><nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a><span>/</span><span>Shop by category</span></nav></div>
+  <div class="coll-head"><h1 class="logo-type">Shop by category</h1></div>
+  <div class="pt-grid coll-list">{% for collection in collections %}{% if collection.handle != 'all' %}<a class="pt-tile" href="{{ collection.url }}" style="background:linear-gradient(160deg,#9b1b16,#5e0709)">
+    <span class="pt-count">{{ collection.products_count | default: collection.products.size }} products</span>
+    <h3>{{ collection.title }}</h3>
+    {% if collection.image %}<img src="{{ collection.image.src | img_url: '600x' }}" alt="" loading="lazy">{% elsif collection.products.first %}<img src="{{ collection.products.first.featured_image.src | img_url: '600x' }}" alt="" loading="lazy">{% endif %}
+  </a>{% endif %}{% endfor %}</div>
+</div></section>
+<div style="height:96px" aria-hidden="true"></div>

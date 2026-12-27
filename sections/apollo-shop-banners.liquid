@@ -1,0 +1,197 @@
+{% assign show = false %}
+{% if section.settings.show_on == 'every' %}{% assign show = true %}{% elsif section.settings.show_on == 'all' and collection.handle == 'all' %}{% assign show = true %}{% endif %}
+{% if show and section.blocks_order.size > 0 %}
+<section class="slider banners" style="padding:0" aria-roledescription="carousel" aria-label="Featured products">
+  <div class="track">
+  {% for block_handle in section.blocks_order %}{% assign b = section.blocks[block_handle] %}
+    {% case b.type %}
+    {% when 'best_sellers' %}
+    <article class="slide{% if forloop.first %} is-active{% endif %}" aria-roledescription="slide" aria-label="{{ forloop.index }} of {{ forloop.length }}"{% unless forloop.first %} aria-hidden="true"{% endunless %}>
+      <img src="{% include 'apollo-src', src: b.settings.image %}" alt="Best seller products: 1st Kopi-O, bold aroma, timeless taste. 2nd Belacan, a taste of Malaysian cooking. 3rd Kacang Kisar, the soul of satay sauce.">
+      <a class="hot col" style="left:0;width:35%" href="/collections/all" aria-label="All Apollo products"></a>
+      <a class="hot col" style="left:35%;width:22.2%" href="/collections/kopi-o" aria-label="Best seller 1: Kopi-O"></a>
+      <a class="hot col" style="left:57.2%;width:21.2%" href="/collections/belacan" aria-label="Best seller 2: Belacan"></a>
+      <a class="hot col" style="left:78.4%;width:21.6%" href="/collections/kacang-kisar" aria-label="Best seller 3: Kacang Kisar"></a>
+    </article>
+    {% when 'categories' %}
+    <article class="slide{% if forloop.first %} is-active{% endif %}" aria-roledescription="slide" aria-label="{{ forloop.index }} of {{ forloop.length }}"{% unless forloop.first %} aria-hidden="true"{% endunless %}>
+      <img class="blurbg" src="{{ 'product-backdrop-blur.jpg' | asset_url }}" alt="">
+      <div class="fit"><img src="{% include 'apollo-src', src: b.settings.image %}" alt="Shop by category: Kopi-O, Belacan, Kacang Kisar, Local Beverage, Local Snacks and Grocery Items.">
+        <a class="hot box" style="left:9%;top:24%;width:22.5%;height:36%" href="/collections/kopi-o" aria-label="Shop Kopi-O"></a>
+        <a class="hot box" style="left:37.7%;top:24%;width:22.5%;height:36%" href="/collections/belacan" aria-label="Shop Belacan"></a>
+        <a class="hot box" style="left:66.5%;top:24%;width:22.5%;height:36%" href="/collections/kacang-kisar" aria-label="Shop Kacang Kisar"></a>
+        <a class="hot box" style="left:9%;top:62%;width:22.5%;height:36%" href="/collections/local-beverage" aria-label="Shop local beverages"></a>
+        <a class="hot box" style="left:37.7%;top:62%;width:22.5%;height:36%" href="/collections/local-snacks" aria-label="Shop local snacks"></a>
+        <a class="hot box" style="left:66.5%;top:62%;width:22.5%;height:36%" href="/collections/grocery-items" aria-label="Shop grocery items"></a>
+      </div>
+    </article>
+    {% else %}
+    <article class="slide{% if forloop.first %} is-active{% endif %}" aria-roledescription="slide" aria-label="{{ forloop.index }} of {{ forloop.length }}"{% unless forloop.first %} aria-hidden="true"{% endunless %}>
+      <img src="{% include 'apollo-src', src: b.settings.image %}" alt="{{ b.settings.alt | escape }}">
+      {% if b.settings.link != blank %}<a class="hot" href="{{ b.settings.link }}" aria-label="{{ b.settings.alt | escape }}"></a>{% endif %}
+    </article>
+    {% endcase %}
+  {% endfor %}
+  </div>
+  <button class="arrow side prev" type="button" aria-label="Previous slide">←</button>
+  <button class="arrow side next" type="button" aria-label="Next slide">→</button>
+</section>
+{% endif %}
+
+{% schema %}
+{
+  "name": {
+    "en_US": "Apollo: shop banners",
+    "zh_TW": "Apollo: shop banners",
+    "zh_CN": "Apollo: shop banners",
+    "ms_MY": "Apollo: shop banners"
+  },
+  "max_blocks": 8,
+  "settings": [
+    {
+      "type": "select",
+      "id": "show_on",
+      "label": {
+        "en_US": "Show on",
+        "zh_TW": "Show on",
+        "zh_CN": "Show on",
+        "ms_MY": "Show on"
+      },
+      "default": "all",
+      "options": [
+        {
+          "value": "all",
+          "label": {
+            "en_US": "All products only",
+            "zh_TW": "All products only",
+            "zh_CN": "All products only",
+            "ms_MY": "All products only"
+          }
+        },
+        {
+          "value": "every",
+          "label": {
+            "en_US": "Every collection",
+            "zh_TW": "Every collection",
+            "zh_CN": "Every collection",
+            "ms_MY": "Every collection"
+          }
+        },
+        {
+          "value": "none",
+          "label": {
+            "en_US": "Hidden",
+            "zh_TW": "Hidden",
+            "zh_CN": "Hidden",
+            "ms_MY": "Hidden"
+          }
+        }
+      ]
+    }
+  ],
+  "blocks": [
+    {
+      "type": "banner",
+      "name": {
+        "en_US": "Banner",
+        "zh_TW": "Banner",
+        "zh_CN": "Banner",
+        "ms_MY": "Banner"
+      },
+      "settings": [
+        {
+          "type": "image",
+          "id": "image",
+          "label": {
+            "en_US": "Banner picture",
+            "zh_TW": "Banner picture",
+            "zh_CN": "Banner picture",
+            "ms_MY": "Banner picture"
+          },
+          "default": ""
+        },
+        {
+          "type": "text",
+          "id": "alt",
+          "label": {
+            "en_US": "Banner description",
+            "zh_TW": "Banner description",
+            "zh_CN": "Banner description",
+            "ms_MY": "Banner description"
+          },
+          "default": ""
+        },
+        {
+          "type": "text",
+          "id": "link",
+          "label": {
+            "en_US": "Link",
+            "zh_TW": "Link",
+            "zh_CN": "Link",
+            "ms_MY": "Link"
+          },
+          "default": ""
+        }
+      ]
+    },
+    {
+      "type": "best_sellers",
+      "name": {
+        "en_US": "Best sellers banner (with 4 links)",
+        "zh_TW": "Best sellers banner (with 4 links)",
+        "zh_CN": "Best sellers banner (with 4 links)",
+        "ms_MY": "Best sellers banner (with 4 links)"
+      },
+      "limit": 1,
+      "settings": [
+        {
+          "type": "image",
+          "id": "image",
+          "label": {
+            "en_US": "Banner picture",
+            "zh_TW": "Banner picture",
+            "zh_CN": "Banner picture",
+            "ms_MY": "Banner picture"
+          },
+          "default": "best-seller-products-1st-kopi-o-bold-aroma-timeless-taste-2n.jpg",
+          "info": {
+            "en_US": "Clickable areas are set for the approved artwork.",
+            "zh_TW": "Clickable areas are set for the approved artwork.",
+            "zh_CN": "Clickable areas are set for the approved artwork.",
+            "ms_MY": "Clickable areas are set for the approved artwork."
+          }
+        }
+      ]
+    },
+    {
+      "type": "categories",
+      "name": {
+        "en_US": "Shop by category banner (with 6 links)",
+        "zh_TW": "Shop by category banner (with 6 links)",
+        "zh_CN": "Shop by category banner (with 6 links)",
+        "ms_MY": "Shop by category banner (with 6 links)"
+      },
+      "limit": 1,
+      "settings": [
+        {
+          "type": "image",
+          "id": "image",
+          "label": {
+            "en_US": "Banner picture",
+            "zh_TW": "Banner picture",
+            "zh_CN": "Banner picture",
+            "ms_MY": "Banner picture"
+          },
+          "default": "shop-by-category-kopi-o-belacan-kacang-kisar-local-beverage.jpg",
+          "info": {
+            "en_US": "Clickable areas are set for the approved artwork.",
+            "zh_TW": "Clickable areas are set for the approved artwork.",
+            "zh_CN": "Clickable areas are set for the approved artwork.",
+            "ms_MY": "Clickable areas are set for the approved artwork."
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

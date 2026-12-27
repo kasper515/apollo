@@ -1,0 +1,204 @@
+<section class="pantry" aria-labelledby="pt-h-{{ section.__key }}">
+  <div class="wrap">
+    <div class="cr-head"><div><p class="cr-eyebrow">{{ section.settings.eyebrow }}</p><h2 id="pt-h-{{ section.__key }}">{{ section.settings.heading }}</h2>
+      {% if section.settings.lead != blank %}<p class="cr-lead">{{ section.settings.lead }}</p>{% endif %}</div>
+      {% if section.settings.link_label != blank %}<div class="cr-ctrl"><a class="cr-all" href="{{ section.settings.link }}">{{ section.settings.link_label }}</a></div>{% endif %}</div>
+    <div class="pt-grid">{% for block_handle in section.blocks_order %}{% assign b = section.blocks[block_handle] %}{% assign ch = b.settings.collection__id %}{% assign tile_coll = collections[ch] %}<a class="pt-tile" href="{% if b.settings.link != blank %}{{ b.settings.link }}{% else %}/collections/{{ ch }}{% endif %}" style="background:linear-gradient(160deg,{{ b.settings.color_1 }},{{ b.settings.color_2 }})">
+  {% if tile_coll.products_count > 0 %}<span class="pt-count">{{ tile_coll.products_count }} product{% if tile_coll.products_count != 1 %}s{% endif %}</span>{% elsif b.settings.count_text != blank %}<span class="pt-count">{{ b.settings.count_text }}</span>{% endif %}
+  <h3>{{ b.settings.title }}</h3><p>{{ b.settings.text }}</p>
+  <img src="{% include 'apollo-src', src: b.settings.image %}" alt="" loading="lazy">
+  <span class="pt-go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></span></a>{% endfor %}</div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": {
+    "en_US": "Apollo: category tiles",
+    "zh_TW": "Apollo: category tiles",
+    "zh_CN": "Apollo: category tiles",
+    "ms_MY": "Apollo: category tiles"
+  },
+  "max_blocks": 8,
+  "settings": [
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": {
+        "en_US": "Small line above the heading",
+        "zh_TW": "Small line above the heading",
+        "zh_CN": "Small line above the heading",
+        "ms_MY": "Small line above the heading"
+      },
+      "default": "Beyond coffee"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": {
+        "en_US": "Heading",
+        "zh_TW": "Heading",
+        "zh_CN": "Heading",
+        "ms_MY": "Heading"
+      },
+      "default": "More from our kitchen"
+    },
+    {
+      "type": "text",
+      "id": "lead",
+      "label": {
+        "en_US": "Text",
+        "zh_TW": "Text",
+        "zh_CN": "Text",
+        "ms_MY": "Text"
+      },
+      "default": "Belacan, kacang kisar and pantry staples from the Chua Hup Huat family."
+    },
+    {
+      "type": "text",
+      "id": "link_label",
+      "label": {
+        "en_US": "Link label",
+        "zh_TW": "Link label",
+        "zh_CN": "Link label",
+        "ms_MY": "Link label"
+      },
+      "default": "Shop all products"
+    },
+    {
+      "type": "text",
+      "id": "link",
+      "label": {
+        "en_US": "Link",
+        "zh_TW": "Link",
+        "zh_CN": "Link",
+        "ms_MY": "Link"
+      },
+      "default": "/collections/all"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "tile",
+      "name": {
+        "en_US": "Category",
+        "zh_TW": "Category",
+        "zh_CN": "Category",
+        "ms_MY": "Category"
+      },
+      "settings": [
+        {
+          "type": "collection",
+          "id": "collection__id",
+          "label": {
+            "en_US": "Collection",
+            "zh_TW": "Collection",
+            "zh_CN": "Collection",
+            "ms_MY": "Collection"
+          }
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": {
+            "en_US": "Title",
+            "zh_TW": "Title",
+            "zh_CN": "Title",
+            "ms_MY": "Title"
+          },
+          "default": ""
+        },
+        {
+          "type": "text",
+          "id": "text",
+          "label": {
+            "en_US": "Text",
+            "zh_TW": "Text",
+            "zh_CN": "Text",
+            "ms_MY": "Text"
+          },
+          "default": ""
+        },
+        {
+          "type": "image",
+          "id": "image",
+          "label": {
+            "en_US": "Product picture",
+            "zh_TW": "Product picture",
+            "zh_CN": "Product picture",
+            "ms_MY": "Product picture"
+          },
+          "default": ""
+        },
+        {
+          "type": "text",
+          "id": "count_text",
+          "label": {
+            "en_US": "Count text",
+            "zh_TW": "Count text",
+            "zh_CN": "Count text",
+            "ms_MY": "Count text"
+          },
+          "default": "",
+          "info": {
+            "en_US": "Shown if the collection count is not available, e.g. \"9 products\".",
+            "zh_TW": "Shown if the collection count is not available, e.g. \"9 products\".",
+            "zh_CN": "Shown if the collection count is not available, e.g. \"9 products\".",
+            "ms_MY": "Shown if the collection count is not available, e.g. \"9 products\"."
+          }
+        },
+        {
+          "type": "text",
+          "id": "link",
+          "label": {
+            "en_US": "Link",
+            "zh_TW": "Link",
+            "zh_CN": "Link",
+            "ms_MY": "Link"
+          },
+          "default": "",
+          "info": {
+            "en_US": "Leave empty to link to the collection.",
+            "zh_TW": "Leave empty to link to the collection.",
+            "zh_CN": "Leave empty to link to the collection.",
+            "ms_MY": "Leave empty to link to the collection."
+          }
+        },
+        {
+          "type": "color",
+          "id": "color_1",
+          "label": {
+            "en_US": "Gradient colour 1",
+            "zh_TW": "Gradient colour 1",
+            "zh_CN": "Gradient colour 1",
+            "ms_MY": "Gradient colour 1"
+          },
+          "default": "#9b1b16"
+        },
+        {
+          "type": "color",
+          "id": "color_2",
+          "label": {
+            "en_US": "Gradient colour 2",
+            "zh_TW": "Gradient colour 2",
+            "zh_CN": "Gradient colour 2",
+            "ms_MY": "Gradient colour 2"
+          },
+          "default": "#5e0709"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": {
+        "en_US": "Apollo: category tiles",
+        "zh_TW": "Apollo: category tiles",
+        "zh_CN": "Apollo: category tiles",
+        "ms_MY": "Apollo: category tiles"
+      },
+      "category": "Apollo"
+    }
+  ]
+}
+{% endschema %}

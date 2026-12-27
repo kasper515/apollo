@@ -1,0 +1,234 @@
+{% comment %}
+  Apollo footer. "Explore" uses the "footer" menu and "Products" uses the menu handle set below
+  (both from Online Store > Navigation). Empty menus fall back to the approved Apollo links.
+{% endcomment %}
+<footer class="site">
+  <div class="foot-sky" aria-hidden="true"><div class="row">{% include 'apollo-shophouses' %}{% include 'apollo-shophouses' %}{% include 'apollo-shophouses' %}</div></div>
+  <div class="foot-main"><div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <h4>{{ section.settings.company_name }}</h4>
+        <p style="max-width:36ch">{{ section.settings.address }}</p>
+        {% if section.settings.show_halal %}
+          <div class="halal-badge"><img src="{{ 'halal-icon-yellow.webp' | asset_url }}" alt=""><span>{{ section.settings.halal_text }}</span></div>
+        {% endif %}
+      </div>
+      <div><h4>{{ section.settings.explore_title }}</h4><ul>
+        {% assign explore_links = contents.footer.links %}
+        {% if explore_links.size > 0 %}
+          {% for link in explore_links %}<li><a href="{{ link.url }}"{% if link.new_page == "true" %} target="_blank" rel="noopener"{% endif %}>{{ link.title | escape }}</a></li>{% endfor %}
+        {% else %}
+          <li><a href="/">Home</a></li><li><a href="/pages/our-story">Our Story</a></li><li><a href="/collections/all">Shop Online</a></li><li><a href="/pages/where-to-buy">Where to Buy</a></li><li><a href="/pages/be-a-distributor">Be A Distributor</a></li><li><a href="/pages/talk-to-us">Talk to Us</a></li>
+        {% endif %}
+      </ul></div>
+      <div><h4>{{ section.settings.products_title }}</h4><ul>
+        {% assign products_menu = section.settings.products_menu %}
+        {% assign product_links = contents[products_menu].links %}
+        {% if products_menu != blank and product_links.size > 0 %}
+          {% for link in product_links %}<li><a href="{{ link.url }}">{{ link.title | escape }}</a></li>{% endfor %}
+        {% else %}
+          <li><a href="/collections/kopi-o">Coffee</a></li><li><a href="/collections/belacan">Belacan</a></li><li><a href="/collections/kacang-kisar">Kacang Kisar</a></li><li><a href="/collections/local-beverage">Drinks</a></li><li><a href="/collections/local-snacks">Snacks</a></li><li><a href="/collections/grocery-items">Groceries</a></li>
+        {% endif %}
+      </ul></div>
+      {% if section.settings.show_newsletter %}
+      <div>
+        <h4>{{ section.settings.newsletter_title }}</h4>
+        <p>{{ section.settings.newsletter_text }}</p>
+        <form class="news-form" id="newsForm" novalidate>
+          <label class="vh" for="nEmail">Email address</label>
+          <input id="nEmail" name="email" type="email" placeholder="you@email.com" autocomplete="email">
+          <button class="btn btn-red btn-sm" type="submit">Sign up</button>
+        </form>
+        <p id="newsNote" style="font-size:13px;margin-top:8px" hidden></p>
+      </div>
+      {% endif %}
+    </div>
+    <div class="legal">
+      <span>{% if section.settings.copyright != blank %}{{ section.settings.copyright }}{% elsif copyright != blank %}{{ copyright }}{% else %}Copyright © {{ 'now' | date: '%Y' }} {{ shop.name }}{% endif %}</span>
+      <span>
+        {% assign legal_links = contents.terms-policy.links %}
+        {% if legal_links.size > 0 %}
+          {% for link in legal_links %}<a href="{{ link.url }}">{{ link.title | escape }}</a>{% unless forloop.last %} · {% endunless %}{% endfor %}
+        {% else %}
+          <a href="/pages/privacy-policy">Privacy</a> · <a href="/pages/terms-of-service">Terms</a>
+        {% endif %}
+      </span>
+    </div>
+  </div></div>
+</footer>
+
+{% schema %}
+{
+  "name": {
+    "en_US": "Footer",
+    "zh_TW": "Footer",
+    "zh_CN": "Footer",
+    "ms_MY": "Footer"
+  },
+  "settings": [
+    {
+      "type": "header",
+      "label": {
+        "en_US": "Company",
+        "zh_TW": "Company",
+        "zh_CN": "Company",
+        "ms_MY": "Company"
+      }
+    },
+    {
+      "type": "text",
+      "id": "company_name",
+      "label": {
+        "en_US": "Company name",
+        "zh_TW": "Company name",
+        "zh_CN": "Company name",
+        "ms_MY": "Company name"
+      },
+      "default": "Chua Hup Huat Sdn. Bhd."
+    },
+    {
+      "type": "text",
+      "id": "address",
+      "label": {
+        "en_US": "Address (HTML allowed, use <br> for new lines)",
+        "zh_TW": "Address (HTML allowed, use <br> for new lines)",
+        "zh_CN": "Address (HTML allowed, use <br> for new lines)",
+        "ms_MY": "Address (HTML allowed, use <br> for new lines)"
+      },
+      "default": "9557-C, Bukit Tempayan, Tangga Batu,<br>76400 Melaka, Malaysia."
+    },
+    {
+      "type": "checkbox",
+      "id": "show_halal",
+      "label": {
+        "en_US": "Show Halal badge",
+        "zh_TW": "Show Halal badge",
+        "zh_CN": "Show Halal badge",
+        "ms_MY": "Show Halal badge"
+      },
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "halal_text",
+      "label": {
+        "en_US": "Halal badge text",
+        "zh_TW": "Halal badge text",
+        "zh_CN": "Halal badge text",
+        "ms_MY": "Halal badge text"
+      },
+      "default": "All products certified Halal<br>(MS 1500:2009)"
+    },
+    {
+      "type": "header",
+      "label": {
+        "en_US": "Menus",
+        "zh_TW": "Menus",
+        "zh_CN": "Menus",
+        "ms_MY": "Menus"
+      }
+    },
+    {
+      "type": "text",
+      "id": "explore_title",
+      "label": {
+        "en_US": "First menu heading",
+        "zh_TW": "First menu heading",
+        "zh_CN": "First menu heading",
+        "ms_MY": "First menu heading"
+      },
+      "default": "Explore"
+    },
+    {
+      "type": "text",
+      "id": "products_title",
+      "label": {
+        "en_US": "Second menu heading",
+        "zh_TW": "Second menu heading",
+        "zh_CN": "Second menu heading",
+        "ms_MY": "Second menu heading"
+      },
+      "default": "Products"
+    },
+    {
+      "type": "text",
+      "id": "products_menu",
+      "label": {
+        "en_US": "Second menu handle",
+        "zh_TW": "Second menu handle",
+        "zh_CN": "Second menu handle",
+        "ms_MY": "Second menu handle"
+      },
+      "default": "footer-products",
+      "info": {
+        "en_US": "Handle of a menu in Online Store > Navigation.",
+        "zh_TW": "Handle of a menu in Online Store > Navigation.",
+        "zh_CN": "Handle of a menu in Online Store > Navigation.",
+        "ms_MY": "Handle of a menu in Online Store > Navigation."
+      }
+    },
+    {
+      "type": "header",
+      "label": {
+        "en_US": "Newsletter",
+        "zh_TW": "Newsletter",
+        "zh_CN": "Newsletter",
+        "ms_MY": "Newsletter"
+      }
+    },
+    {
+      "type": "checkbox",
+      "id": "show_newsletter",
+      "label": {
+        "en_US": "Show newsletter sign-up",
+        "zh_TW": "Show newsletter sign-up",
+        "zh_CN": "Show newsletter sign-up",
+        "ms_MY": "Show newsletter sign-up"
+      },
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "newsletter_title",
+      "label": {
+        "en_US": "Heading",
+        "zh_TW": "Heading",
+        "zh_CN": "Heading",
+        "ms_MY": "Heading"
+      },
+      "default": "Get kopi news"
+    },
+    {
+      "type": "text",
+      "id": "newsletter_text",
+      "label": {
+        "en_US": "Text",
+        "zh_TW": "Text",
+        "zh_CN": "Text",
+        "ms_MY": "Text"
+      },
+      "default": "New products and promotions, straight to your inbox."
+    },
+    {
+      "type": "header",
+      "label": {
+        "en_US": "Legal",
+        "zh_TW": "Legal",
+        "zh_CN": "Legal",
+        "ms_MY": "Legal"
+      }
+    },
+    {
+      "type": "text",
+      "id": "copyright",
+      "label": {
+        "en_US": "Copyright line",
+        "zh_TW": "Copyright line",
+        "zh_CN": "Copyright line",
+        "ms_MY": "Copyright line"
+      },
+      "default": "Copyright © 2026 CHUA HUP HUAT SDN. BHD. [Reg. No. 199001000170 (191728-T)] All Rights Reserved"
+    }
+  ]
+}
+{% endschema %}

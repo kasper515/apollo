@@ -1,0 +1,27 @@
+{% comment %}
+  Pages are matched by their handle (Online Store > Pages > the page > Search engine listing / URL).
+  Our Story: /pages/our-story   Where to Buy: /pages/where-to-buy   Be A Distributor: /pages/be-a-distributor
+  Talk to Us: /pages/talk-to-us   Subscription: /pages/subscription
+  Any other page uses the plain Apollo page layout below.
+{% endcomment %}
+{% assign h = page.handle %}
+{% if h == 'our-story' or h == 'about' or h == 'about-us' %}
+  {% section 'apollo-page-our-story' %}
+{% elsif h == 'where-to-buy' or h == 'find-our-products' %}
+  {% section 'apollo-page-where-to-buy' %}
+{% elsif h == 'be-a-distributor' or h == 'distributor' or h == 'partner' %}
+  {% section 'apollo-page-distributor' %}
+{% elsif h == 'talk-to-us' or h == 'contact' or h == 'contact-us' or h == 'find-us' %}
+  {% section 'apollo-page-talk-to-us' %}
+{% elsif h == 'subscription' %}
+  {% section 'apollo-page-subscription' %}
+{% else %}
+  {% app_snippet 'page/content_top' %}
+  <section class="page-head" style="padding:0"><div class="wrap">
+    <div class="txt"><nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a><span>/</span><span>{{ page.title }}</span></nav><h1>{{ page.title }}</h1></div>
+  </div></section>
+  <section><div class="wrap rte page-rte">
+    {{ page.content }}
+  </div></section>
+  {% app_snippet 'page/content_bottom' %}
+{% endif %}

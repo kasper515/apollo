@@ -1,0 +1,108 @@
+{% assign q = section.settings.map_query | url_param_escape %}
+<section style="padding-top:0"><div class="wrap"><div class="find-band">
+  <div class="fb-text"><p class="eyebrow">{{ section.settings.eyebrow }}</p><h2>{{ section.settings.heading }}</h2><address>{{ section.settings.address }}</address>
+    <div class="ctas">{% if section.settings.button_label != blank %}<a class="btn btn-red" href="{{ section.settings.button_link }}">{{ section.settings.button_label }}</a>{% endif %}<a class="btn btn-line" href="https://www.google.com/maps/search/?api=1&amp;query={{ q }}" target="_blank" rel="noopener">Get directions</a></div></div>
+  <div class="gmap"><iframe src="https://www.google.com/maps?q={{ q }}&amp;z=15&amp;output=embed" title="Google Map: {{ section.settings.map_query | escape }}" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+  <a class="gmap-fallback" href="https://www.google.com/maps/search/?api=1&amp;query={{ q }}" target="_blank" rel="noopener"><span><svg class="ico" width="40" height="40" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M32 58S14 38 14 25a18 18 0 0 1 36 0c0 13-18 33-18 33z"/><circle cx="32" cy="25" r="6"/></svg></span><b>{{ section.settings.map_label }}</b><small>Open in Google Maps</small></a></div>
+</div></div></section>
+
+{% schema %}
+{
+  "name": {
+    "en_US": "Apollo: visit us",
+    "zh_TW": "Apollo: visit us",
+    "zh_CN": "Apollo: visit us",
+    "ms_MY": "Apollo: visit us"
+  },
+  "settings": [
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": {
+        "en_US": "Small line above the heading",
+        "zh_TW": "Small line above the heading",
+        "zh_CN": "Small line above the heading",
+        "ms_MY": "Small line above the heading"
+      },
+      "default": "Talk to us"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": {
+        "en_US": "Heading",
+        "zh_TW": "Heading",
+        "zh_CN": "Heading",
+        "ms_MY": "Heading"
+      },
+      "default": "Visit Us"
+    },
+    {
+      "type": "text",
+      "id": "address",
+      "label": {
+        "en_US": "Address (HTML allowed)",
+        "zh_TW": "Address (HTML allowed)",
+        "zh_CN": "Address (HTML allowed)",
+        "ms_MY": "Address (HTML allowed)"
+      },
+      "default": "Chua Hup Huat Sdn. Bhd.<br>9557-C, Bukit Tempayan, Tangga Batu,<br>76400 Melaka, Malaysia."
+    },
+    {
+      "type": "text",
+      "id": "button_label",
+      "label": {
+        "en_US": "Button label",
+        "zh_TW": "Button label",
+        "zh_CN": "Button label",
+        "ms_MY": "Button label"
+      },
+      "default": "Where to find us"
+    },
+    {
+      "type": "text",
+      "id": "button_link",
+      "label": {
+        "en_US": "Button link",
+        "zh_TW": "Button link",
+        "zh_CN": "Button link",
+        "ms_MY": "Button link"
+      },
+      "default": "/pages/talk-to-us"
+    },
+    {
+      "type": "text",
+      "id": "map_query",
+      "label": {
+        "en_US": "Address for Google Maps",
+        "zh_TW": "Address for Google Maps",
+        "zh_CN": "Address for Google Maps",
+        "ms_MY": "Address for Google Maps"
+      },
+      "default": "9557-C, Bukit Tempayan, Tangga Batu, 76400 Melaka, Malaysia"
+    },
+    {
+      "type": "text",
+      "id": "map_label",
+      "label": {
+        "en_US": "Map card label",
+        "zh_TW": "Map card label",
+        "zh_CN": "Map card label",
+        "ms_MY": "Map card label"
+      },
+      "default": "9557-C, Bukit Tempayan, Tangga Batu"
+    }
+  ],
+  "presets": [
+    {
+      "name": {
+        "en_US": "Apollo: visit us",
+        "zh_TW": "Apollo: visit us",
+        "zh_CN": "Apollo: visit us",
+        "ms_MY": "Apollo: visit us"
+      },
+      "category": "Apollo"
+    }
+  ]
+}
+{% endschema %}

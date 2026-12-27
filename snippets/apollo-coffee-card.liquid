@@ -1,0 +1,18 @@
+{% assign on_sale = false %}{% if product.compare_at_price > product.price %}{% assign on_sale = true %}{% endif %}
+{% assign kind = product.type %}
+{% if kind == blank %}
+  {% assign t = product.title | downcase %}
+  {% if t contains 'kopi-o bag' or t contains 'kow' %}{% assign kind = 'Kopi-O bag' %}{% elsif t contains 'powder' %}{% assign kind = 'Coffee powder' %}{% elsif t contains 'instant' or t contains 'in 1' or t contains 'mix' %}{% assign kind = 'Instant' %}{% elsif product.brands[0] %}{% assign kind = product.brands[0] %}{% endif %}
+{% endif %}
+<article class="cc">
+  <a class="cc-img" href="{{ product.url }}" aria-label="{{ product.title | escape }}">{% for tag in product.tags %}{% assign tg = tag | downcase %}{% if tg == 'best seller' or tg == 'best-seller' or tg == 'bestseller' %}<span class="cc-best">Best seller</span>{% break %}{% endif %}{% endfor %}<img src="{{ product.featured_image.src | img_url: '600x' }}" alt="{{ product.title | escape }}" loading="lazy"></a>
+  <div class="cc-body">
+    {% if kind != blank %}<span class="cc-kind">{{ kind }}</span>{% endif %}
+    <h3><a href="{{ product.url }}">{{ product.title }}</a></h3>
+    <div class="cc-foot"><span class="cc-price">{{ product.price | money: shop.money_format }}{% if on_sale %}<s>{{ product.compare_at_price | money: shop.money_format }}</s>{% endif %}</span>
+      {% if product.available and product.sole_variant_id != blank %}
+        <button class="cc-add" type="button" data-variant-id="{{ product.sole_variant_id }}" data-token="{% csrf %}" data-name="{{ product.title | escape }}" aria-label="Add {{ product.title | escape }} to cart"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button>
+      {% else %}
+        <a class="cc-add" href="{{ product.url }}" aria-label="Choose options for {{ product.title | escape }}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></a>
+      {% endif %}</div>
+  </div></article>

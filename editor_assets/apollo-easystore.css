@@ -1,0 +1,69 @@
+/* Apollo on EasyStore: small additions to apollo.css for live store data and EasyStore features */
+
+/* announcement bar (Header section) */
+.ann-bar{background:var(--maroon);color:var(--yellow);text-align:center;font:600 13px/1.3 var(--body);letter-spacing:.06em;padding:9px 16px}
+.ann-bar a{color:inherit;text-decoration:none}
+
+/* header account link */
+.hdr-account{display:inline-grid}
+nav.main .nav-account{display:none}
+@media (max-width:1120px){nav.main .nav-account{display:block}}
+
+/* links styled as the draft's buttons */
+a.add{display:inline-flex;align-items:center;justify-content:center;text-decoration:none}
+a.cc-add{text-decoration:none}
+.add[disabled],.btn[disabled],.cc-add[disabled]{opacity:.55;cursor:not-allowed}
+.add.loading,.cc-add.loading,.btn.loading{opacity:.7;cursor:progress}
+.badge.out{background:var(--ink);color:#fff}
+
+/* collection description from the admin can contain paragraphs */
+.coll-desc{color:var(--muted);max-width:60ch}
+.coll-desc p{margin:0}
+.coll-desc p+p{margin-top:8px}
+.cr-empty,.shop-empty{color:var(--muted);padding:24px 0}
+
+/* variant choices on the product page use the "Also available" pill style */
+.variant-pills button{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:0 14px;border-radius:999px;border:1.5px solid var(--line);background:#fff;color:var(--ink);font:600 13px/1 var(--body);cursor:pointer;white-space:nowrap}
+.variant-pills button b{color:var(--red);font-weight:700}
+.variant-pills button:hover{border-color:var(--maroon)}
+.variant-pills button[aria-pressed="true"]{border-color:var(--maroon);background:var(--cream);box-shadow:inset 0 0 0 1px var(--maroon)}
+.variant-pills button[disabled]{opacity:.45;cursor:not-allowed;text-decoration:line-through}
+
+/* product description from the admin (lead line, explainer, text) */
+.pdesc{margin-top:4px}
+.pdesc > p{margin:10px 0 0}
+.pdesc > p:first-child{margin-top:4px}
+.pdesc img{max-width:100%;height:auto}
+.pdesc ul,.pdesc ol{padding-left:20px}
+.price s[hidden]{display:none}
+.form__message{margin-top:10px;color:var(--red);font-size:14px}
+.form__message.hidden{display:none}
+
+/* pagination (EasyStore pagination snippet) */
+.apollo-pagination{margin:40px 0 0}
+.apollo-pagination .pagination__list{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;list-style:none;margin:0;padding:0}
+.apollo-pagination .pagination__item{display:grid;place-items:center;min-width:44px;height:44px;padding:0 10px;border-radius:999px;border:1.5px solid var(--line);background:#fff;color:var(--ink);text-decoration:none;font:600 14px/1 var(--body)}
+.apollo-pagination .pagination__item--current{background:var(--maroon);border-color:var(--maroon);color:var(--yellow)}
+.apollo-pagination .pagination__item:hover{border-color:var(--maroon)}
+.apollo-pagination .icon{width:12px;height:12px}
+.apollo-pagination .pagination__item--next .icon{transform:rotate(90deg)}
+.apollo-pagination .pagination__item--prev .icon{transform:rotate(-90deg)}
+.pagination-wrapper .visually-hidden{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+
+/* search page */
+.search-page-form{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin:8px auto 28px;max-width:720px}
+.search-page-form .shop-search{flex:1 1 320px}
+.search-page-form .btn{flex:none}
+
+/* plain pages (privacy, terms, anything typed into the admin) */
+.page-rte{max-width:760px;padding-block:24px 80px}
+.page-rte h2,.page-rte h3{color:var(--maroon);font-family:var(--display)}
+.page-rte img{max-width:100%;height:auto;border-radius:12px}
+.page-rte a{color:var(--red)}
+
+/* list of collections */
+.coll-list{margin-bottom:8px}
+
+/* toast with a "View cart" link */
+.toast a{color:var(--yellow);font-weight:700;margin-left:8px;text-decoration:underline;text-underline-offset:3px}
+.toast{pointer-events:auto}
