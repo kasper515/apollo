@@ -43,11 +43,12 @@ It is built on EasyStore's default **Koji** theme. Koji's cart, customer account
 ## Setting up the store
 
 1. **Upload the theme.**
-   - Zip the theme folders: `assets config editor_assets editor_config layout sections snippets templates`. Don't include `docs/` or this README.
+   - EasyStore expects every file inside one top-level folder, as in its own theme zips (`Koji/assets/...`). It removes that first folder when it reads the zip. Without the folder, only `templates/customers/*` gets uploaded.
+   - Put the theme folders `assets config editor_assets editor_config layout sections snippets templates` inside a folder named `Apollo`, and zip that folder. Don't include `docs/` or this README.
    - In EasyStore, go to Online Store → Themes and upload the zip.
-   - To build the zip:
+   - To build the zip from this repo:
      ```bash
-     zip -r apollo-theme.zip assets config editor_assets editor_config layout sections snippets templates
+     mkdir -p /tmp/theme/Apollo && cp -r assets config editor_assets editor_config layout sections snippets templates /tmp/theme/Apollo/ && (cd /tmp/theme && zip -r apollo-theme.zip Apollo)
      ```
 2. **Create the pages** with these handles: `our-story`, `where-to-buy`, `be-a-distributor`, `talk-to-us`, `subscription`, `privacy-policy`, `terms`. The page text can stay empty because the design is in the theme. Text typed into a page is shown only when the section's "Also show the text typed into this page in the admin" setting is on.
 3. **Create the collections** with these handles: `kopi-o` (Coffee), `belacan`, `kacang-kisar`, `local-beverage` (Drinks), `local-snacks` (Snacks) and `grocery-items` (Groceries).
